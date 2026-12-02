@@ -58,26 +58,11 @@ poetry run python -m unittest discover -s tests
 
 ## Where things are
 
-| Block | Code | Write-up |
-| --- | --- | --- |
-| 1 Environment | `src/patient.py`, `src/environment/` | `docs/block2_reasoning.md` (data sources) |
-| 2 Reasoning | `src/reasoning/` (Prolog rules in `prolog/`) | `docs/block2_reasoning.md`, `docs/predicates.md` |
-| 3 Learning | `prediction/` (ML notebooks, DL GRU), `src/reasoning/adapters.py` | `prediction/report/` |
-| 4 Search | `src/search/` | `docs/block4_search.md` |
-| 5 Planning | `src/planning/` | `docs/block5_planning.md` |
-| 6 Agent | `src/agent/`, `src/web_server.py`, `front/frontend/` | `docs/block6_agent.md`, `docs/api.md` |
-
-## Technical report
-
-`report/report.pdf` (14 pages). Every number and figure in it is recomputed
-from the repository:
-
-```bash
-poetry run python report/make_figures.py          # figures/*.pdf and figures/numbers.json
-tectonic -X compile report/report.tex             # or: cd report && latexmk -xelatex report.tex
-```
-
-It needs XeLaTeX (fontspec) and the `plex-sans` / `plex-mono` packages
-(TeX Live, or Tectonic, which downloads them on first use). The team members'
-names go in `\teammembers` at the top of `report.tex`.
-
+| Block         | Code                                                              | Write-up                                         |
+| ------------- | ----------------------------------------------------------------- | ------------------------------------------------ |
+| 1 Environment | `src/patient.py`, `src/environment/`                              | `docs/block2_reasoning.md` (data sources)        |
+| 2 Reasoning   | `src/reasoning/` (Prolog rules in `prolog/`)                      | `docs/block2_reasoning.md`, `docs/predicates.md` |
+| 3 Learning    | `prediction/` (ML notebooks, DL GRU), `src/reasoning/adapters.py` | `prediction/report/`                             |
+| 4 Search      | `src/search/`                                                     | `docs/block4_search.md`                          |
+| 5 Planning    | `src/planning/`                                                   | `docs/block5_planning.md`                        |
+| 6 Agent       | `src/agent/`, `src/web_server.py`, `front/frontend/`              | `docs/block6_agent.md`, `docs/api.md`            |
