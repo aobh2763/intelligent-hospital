@@ -23,15 +23,21 @@ poetry run python src/web_server.py
 
 Open http://127.0.0.1:8000.
 
-- **Scenario tab (option 1):** the PDF's end-to-end example. "Run to next
-  transfer", then "Play next event" three times (ICU1 lost, a second Critical
-  patient, P2 deteriorating) with a few "Run 3" in between, and watch the agent
-  re-decide in the right-hand panel.
-- **Admit patient tab (option 2):** fill in the triage sheet (or "Load
-  example") and "Admit and let the agent decide": the ML/DL estimates, the risk
-  the rules derive and what the new allocation changes are shown at once.
-- Click a bed, staff member or piece of equipment to take it out of service;
-  click a patient for the deduction tree, the resolution proof, new vitals or discharge.
+The department is drawn as a 2D floor plan: patients wait on chairs or lie in
+beds, doctors and nurses walk to them, equipment moves from the store to the
+bed, and ambulances bring new arrivals.
+
+- **Option 1, end-to-end demo:** "Run to next transfer" (or "Play"), then
+  "Play next event" three times (ICU1 lost, a second Critical patient, P2
+  deteriorating). Each time, the four blocks light up in turn and the
+  "Decision" panel shows the predictions, the rules, A* vs UCS and the plan.
+- **Option 2, your own patient:** "Admit a patient" opens the triage desk
+  (or "Load an example patient"). The ML/DL estimates and what the agent
+  changed are shown at once, then the patient arrives by ambulance.
+- Click a bed, staff member or piece of equipment to take it out of service.
+  Click a patient for their chart: vitals, deductions, resolution proof, new
+  vitals or discharge. "History" replays past decisions; "Ask the rules"
+  queries the Prolog knowledge base.
 
 Options: `--given` uses the scenario's written predictions instead of the
 models; `--port 8080`; `--scenario icu_reallocation.json`; `--frontend DIR`
@@ -60,3 +66,18 @@ poetry run python -m unittest discover -s tests
 | 4 Search | `src/search/` | `docs/block4_search.md` |
 | 5 Planning | `src/planning/` | `docs/block5_planning.md` |
 | 6 Agent | `src/agent/`, `src/web_server.py`, `front/frontend/` | `docs/block6_agent.md`, `docs/api.md` |
+
+## Technical report
+
+`report/report.pdf` (14 pages). Every number and figure in it is recomputed
+from the repository:
+
+```bash
+poetry run python report/make_figures.py          # figures/*.pdf and figures/numbers.json
+tectonic -X compile report/report.tex             # or: cd report && latexmk -xelatex report.tex
+```
+
+It needs XeLaTeX (fontspec) and the `plex-sans` / `plex-mono` packages
+(TeX Live, or Tectonic, which downloads them on first use). The team members'
+names go in `\teammembers` at the top of `report.tex`.
+

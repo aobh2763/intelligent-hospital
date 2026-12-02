@@ -3,30 +3,164 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <title>Emergency Department · Ward board</title>
+  <title>Emergency department simulation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>try{var t=localStorage.getItem("ward-theme")||"light";if(t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark");}catch(e){}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./js/app.js"></script>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><span class="brand-mark" aria-hidden="true">+</span><div><strong>Emergency Department</strong><span>Ward board</span></div></div>
-    <div class="top-controls"><label class="scenario-select">Scenario <select id="scenario-picker" aria-label="Choose scenario"></select></label><span class="step-indicator" id="step-indicator">Step —</span><button class="quiet-button" id="models-toggle" type="button">Models —</button><button class="quiet-button" id="reset-button" type="button">Reset</button><div class="theme-switch" role="group" aria-label="Colour theme"><span class="theme-label">Theme</span><button type="button" data-theme="light" aria-pressed="false">Light</button><button type="button" data-theme="dark" aria-pressed="false">Dark</button><button type="button" data-theme="auto" aria-pressed="false" title="Follow the system setting">Auto</button></div></div>
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9" fill="#c62828"/><path d="M16 9h8v7h7v8h-7v7h-8v-7H9v-8h7z" fill="#fff"/></svg>
+      <div>
+        <h1>Emergency department</h1>
+        <p id="scenario-name">Connecting to the agent…</p>
+      </div>
+    </div>
+    <div class="stats" aria-live="polite">
+      <div class="stat"><span class="stat-num" id="stat-step">0</span><span class="stat-label">actions done</span></div>
+      <div class="stat"><span class="stat-num" id="stat-waiting">0</span><span class="stat-label">waiting</span></div>
+      <div class="stat"><span class="stat-num" id="stat-care">0</span><span class="stat-label">in care</span></div>
+      <div class="status-badge" id="valid-badge">…</div>
+    </div>
+    <div class="controls">
+      <div class="menu-wrap">
+        <button class="btn ghost" id="sim-btn" type="button" aria-expanded="false" aria-controls="sim-menu">Simulation <span aria-hidden="true">▾</span></button>
+        <div class="sim-menu" id="sim-menu" hidden>
+          <label class="menu-field">Scenario <select id="scenario-select"></select></label>
+          <label class="menu-check"><input type="checkbox" id="models-toggle" checked> Predict risk with the trained ML and DL models</label>
+          <div class="menu-actions">
+            <button class="btn small" id="reset-btn" type="button">Restart the scenario</button>
+            <button class="btn small" id="empty-dept-btn" type="button">Empty the department</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn primary" id="admit-btn" type="button">Admit a patient</button>
+      <button class="icon-btn" id="top-toggle" type="button" data-toggle="top" aria-label="Shrink the top bar"></button>
+    </div>
   </header>
-  <div class="modebar"><div class="mode-tabs" role="tablist" aria-label="Workspace mode"><button class="mode-tab active" id="scenario-tab" role="tab" aria-selected="true">Scenario</button><button class="mode-tab" id="admit-tab" role="tab" aria-selected="false">Admit patient</button></div><div class="connection" id="connection-status"><span class="status-dot"></span> Connecting to agent</div></div>
-  <main>
-    <section class="scenario-strip" id="scenario-strip"><div class="strip-heading"><span class="eyebrow">SCRIPTED EVENTS</span><button class="primary-button small" id="demo-next">Play next event <span aria-hidden="true">→</span></button></div><div id="demo-events" class="event-list"></div><p class="inline-error" id="demo-error" role="status"></p></section>
-    <section class="intake-panel hidden" id="intake-panel" aria-labelledby="intake-title"><div class="panel-heading"><div><span class="eyebrow">PATIENT INTAKE</span><h1 id="intake-title">Triage sheet</h1><p>Enter observations as recorded at the bedside.</p></div><div class="intake-actions"><button class="quiet-button" id="load-example" type="button">Load example</button><button class="quiet-button" id="empty-department" type="button">Start with an empty department</button></div></div><form id="admit-form"><div class="form-grid"><label>Age <span class="required">Required</span><input name="age" type="number" min="0" max="120" required></label><label>Sex<select name="sex"><option value="">Not recorded</option><option value="f">Female</option><option value="m">Male</option></select></label></div><fieldset><legend>Symptoms</legend><div class="check-grid" id="symptom-options"></div></fieldset><fieldset><legend>Existing conditions</legend><div class="check-grid" id="condition-options"></div></fieldset><fieldset><legend>Current observations</legend><div class="vital-grid" id="vital-fields"></div><label class="check-label low-bp"><input type="checkbox" name="low_bp"> Low blood pressure suspected</label></fieldset><fieldset><legend>Earlier hourly measurements <span class="legend-note">DL model needs at least one earlier hour</span></legend><div class="history-wrap"><table class="history-table"><thead id="history-head"></thead><tbody id="history-body"></tbody></table></div><button class="quiet-button" type="button" id="add-history">+ Add hour</button><p class="muted-note">Up to <span id="history-limit">9</span> earlier hours.</p></fieldset><p class="inline-error" id="admit-error" role="alert"></p><div class="form-submit"><button class="primary-button" type="submit">Admit and let the agent decide <span aria-hidden="true">→</span></button></div></form><div id="admit-result" class="admit-result hidden" aria-live="polite"></div></section>
-    <section class="workspace" id="workspace"><section class="board-panel panel" aria-labelledby="board-title"><div class="section-header"><div><span class="eyebrow">CAPACITY</span><h2 id="board-title">Bed board</h2></div><span class="count-label" id="bed-count"></span></div><div id="bed-groups"></div><div class="resource-section"><h3>Clinical staff</h3><div class="resource-list" id="staff-list"></div></div><div class="resource-section"><h3>Equipment</h3><div class="resource-list" id="equipment-list"></div></div></section>
-      <section class="queue-panel panel" aria-labelledby="queue-title"><div class="section-header"><div><span class="eyebrow">LIVE TRIAGE</span><h2 id="queue-title">Patient queue</h2></div><span class="count-label" id="patient-count"></span></div><div class="queue-head"><span>Patient</span><span>Risk / status</span><span>Latest observations</span><span>Model estimates</span></div><div id="patient-queue" class="patient-queue"></div><div id="queue-empty" class="empty-state hidden">No patients in the department.</div></section>
-      <section class="agent-panel panel" aria-labelledby="agent-title"><div class="section-header"><div><span class="eyebrow">DECISION SUPPORT</span><h2 id="agent-title">Agent deliberation</h2></div><span class="cycle-badge" id="cycle-badge">No cycle</span></div><div id="agent-content"><div class="empty-state">Waiting for the first deliberation.</div></div><div class="history-section"><h3>Deliberation history</h3><div id="cycle-history"></div></div><details class="kb-console"><summary>Knowledge-base console</summary><form id="query-form"><label for="query-input">Query one predicate</label><div class="query-row"><input id="query-input" placeholder="RequiresICU(P1)" autocomplete="off"><button class="quiet-button" type="submit">Run</button></div></form><div class="query-examples"><button type="button" data-query="RequiresICU(P1)">RequiresICU(P1)</button><button type="button" data-query="RequiresEquipment(P1, t)">RequiresEquipment(P1, t)</button></div><div id="query-output" aria-live="polite"></div></details></section></section>
-    <section class="timeline-panel panel" aria-labelledby="timeline-title"><div class="section-header"><div><span class="eyebrow">ACTION PLAN</span><h2 id="timeline-title">Plan timeline</h2></div><div class="run-controls"><button class="quiet-button" data-run="step">Next action</button><button class="quiet-button" data-run="three">Run 3</button><button class="quiet-button" data-run="transfer">Run to next transfer</button><button class="quiet-button" data-run="all">Run all</button></div></div><div id="timeline" class="timeline"></div><p class="inline-error" id="action-error" role="alert"></p></section>
-    <footer id="disclaimer"></footer>
+
+  <main class="game">
+    <aside class="panel left" id="left-panel" aria-label="Patients and events">
+      <div class="panel-bar">
+        <h2>Patients <span class="count" id="patient-count"></span></h2>
+        <button class="collapse-btn" type="button" data-toggle="left" aria-controls="left-panel"></button>
+      </div>
+      <section class="roster">
+        <div id="patient-list" class="patient-list"></div>
+      </section>
+      <section class="events" id="events-section">
+        <div class="panel-head"><h2>Scripted events</h2><button class="btn small" id="next-event-btn" type="button">Play next event</button></div>
+        <ol class="event-list" id="event-list"></ol>
+      </section>
+      <button class="rail" type="button" data-toggle="left" aria-controls="left-panel">
+        <span class="rail-chevron" aria-hidden="true">›</span>
+        <span class="rail-label">Patients</span>
+        <span class="rail-dots" id="rail-dots" aria-hidden="true"></span>
+      </button>
+    </aside>
+
+    <section class="stage" aria-label="Hospital map">
+      <svg id="map" class="map" role="img" aria-label="Floor plan of the emergency department"></svg>
+      <div class="map-tools">
+        <button class="map-tool" id="key-btn" type="button" aria-expanded="false" aria-controls="map-legend">Map key</button>
+        <button class="map-tool" id="focus-btn" type="button" aria-pressed="false" title="Show only the map (F)">Focus on the map</button>
+      </div>
+      <div class="map-legend" id="map-legend" hidden>
+        <span><i class="dot" style="--c:var(--critical)"></i>Critical</span>
+        <span><i class="dot" style="--c:var(--high)"></i>High</span>
+        <span><i class="dot" style="--c:var(--medium)"></i>Medium</span>
+        <span><i class="dot" style="--c:var(--low)"></i>Low</span>
+        <span><i class="line"></i>Bed chosen by A*</span>
+        <span><i class="ring"></i>Next action</span>
+        <label class="toggle"><input type="checkbox" id="lines-toggle" checked> Show plan lines</label>
+        <p class="legend-note" id="footer"></p>
+      </div>
+      <div class="pipeline" id="pipeline" hidden>
+        <p class="pipeline-title" id="pipeline-title">The agent re-decides</p>
+        <ol>
+          <li data-stage="learn"><b>Learning</b><span></span></li>
+          <li data-stage="reason"><b>Reasoning</b><span></span></li>
+          <li data-stage="search"><b>Search</b><span></span></li>
+          <li data-stage="plan"><b>Planning</b><span></span></li>
+        </ol>
+      </div>
+      <div class="toasts" id="toasts" aria-live="polite"></div>
+      <div class="resource-menu" id="resource-menu" hidden></div>
+    </section>
+
+    <aside class="panel right" id="right-panel" aria-label="The agent's reasoning">
+      <div class="panel-bar">
+        <button class="collapse-btn" type="button" data-toggle="right" aria-controls="right-panel"></button>
+        <div class="tabs" role="tablist" aria-label="The agent's reasoning">
+          <button role="tab" class="tab active" data-tab="decision" aria-selected="true">Decision</button>
+          <button role="tab" class="tab" data-tab="chart" aria-selected="false">Chart</button>
+          <button role="tab" class="tab" data-tab="history" aria-selected="false">History</button>
+          <button role="tab" class="tab" data-tab="ask" aria-selected="false">Ask the rules</button>
+        </div>
+      </div>
+      <div class="tab-body" id="tab-decision"></div>
+      <div class="tab-body" id="tab-chart" hidden><p class="empty">Click a patient on the map or in the list to open their chart.</p></div>
+      <div class="tab-body" id="tab-history" hidden></div>
+      <div class="tab-body" id="tab-ask" hidden>
+        <form id="ask-form" class="ask-form">
+          <label for="ask-input">Ask the knowledge base one question</label>
+          <div class="ask-row"><input id="ask-input" autocomplete="off" placeholder="RequiresICU(P1)"><button class="btn primary small" type="submit">Ask</button></div>
+          <p class="hint">A question with a lowercase letter, like <code>RequiresEquipment(P1, t)</code>, lists every answer. Without one, you get the resolution proof.</p>
+          <div class="chips" id="ask-examples"></div>
+        </form>
+        <div id="ask-output" class="ask-output" aria-live="polite"></div>
+      </div>
+      <button class="rail" type="button" data-toggle="right" aria-controls="right-panel">
+        <span class="rail-chevron" aria-hidden="true">‹</span>
+        <span class="rail-label">The agent's reasoning</span>
+      </button>
+    </aside>
+
+    <section class="track" aria-label="The agent's plan">
+      <div class="track-controls">
+        <button class="btn primary" id="play-btn" type="button" aria-pressed="false">Play</button>
+        <button class="btn" id="step-btn" type="button">Next action</button>
+        <button class="btn" id="transfer-btn" type="button">Run to next transfer</button>
+        <label class="field-inline speed">Speed <select id="speed-select"><option value="1400">Slow</option><option value="800" selected>Normal</option><option value="350">Fast</option></select></label>
+      </div>
+      <ol class="plan-track" id="plan-track"></ol>
+      <p class="next-inline" id="next-inline"></p>
+      <button class="btn small plan-toggle" id="plan-toggle" type="button" data-toggle="plan" aria-controls="plan-track"></button>
+    </section>
   </main>
-  <div id="drawer-backdrop" class="drawer-backdrop hidden"></div><aside id="patient-drawer" class="patient-drawer" aria-label="Patient details" aria-hidden="true"><button class="drawer-close" id="drawer-close" type="button" aria-label="Close patient details">×</button><div id="drawer-content"></div></aside><div id="resource-menu" class="resource-menu hidden" role="menu"></div><div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="admit-dialog" class="sheet">
+    <form id="admit-form" method="dialog">
+      <header class="sheet-head">
+        <h2>Triage desk</h2>
+        <p>Fill in what you know. Only the age is required. Earlier hours feed the DL model; with none, only the ML model and the rules judge the patient.</p>
+        <div class="sheet-actions">
+          <button class="btn ghost small" type="button" id="example-btn">Load an example patient</button>
+          <button class="btn ghost small" type="button" id="empty-btn">Restart with an empty department</button>
+        </div>
+      </header>
+      <div class="sheet-grid">
+        <label>Age <input type="number" name="age" min="0" max="120" required></label>
+        <label>Sex <select name="sex"><option value="">Not given</option><option value="f">Female</option><option value="m">Male</option></select></label>
+      </div>
+      <fieldset><legend>Symptoms</legend><div class="checks" id="symptom-checks"></div></fieldset>
+      <fieldset><legend>Known conditions</legend><div class="checks" id="condition-checks"></div></fieldset>
+      <fieldset><legend>Vital signs now</legend><div class="sheet-grid vitals" id="vital-inputs"></div>
+        <label class="inline-check"><input type="checkbox" name="low_bp"> Blood pressure feels low (when not measured)</label></fieldset>
+      <fieldset><legend>Earlier hours, oldest first</legend>
+        <table class="history-table"><thead><tr><th>HR</th><th>MAP</th><th>SpO₂</th><th>Temp</th><th>RR</th><th>Lactate</th><th></th></tr></thead><tbody id="history-rows"></tbody></table>
+        <button class="btn ghost small" type="button" id="add-hour-btn">Add an hour</button>
+      </fieldset>
+      <p class="form-error" id="admit-error" role="alert"></p>
+      <footer class="sheet-foot">
+        <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn primary" id="admit-submit" type="submit" value="admit">Admit patient</button>
+      </footer>
+    </form>
+    <div id="admit-result" class="admit-result" hidden></div>
+  </dialog>
 </body>
 </html>
