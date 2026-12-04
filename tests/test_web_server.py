@@ -66,6 +66,17 @@ class WebServerTest(unittest.TestCase):
         self.assertIn("pdf_example.json", files)
         self.assertNotIn("patient_example.json", files)
 
+    def test_three_hospitals(self):
+        scenarios = self.call("GET", "/api/scenarios")["scenarios"]
+        self.assertEqual({s["hospital"] for s in scenarios}, {"small", "medium", "big"})
+        for size in ("medium", "big"):
+            file = next(s["file"] for s in scenarios if s["hospital"] == size)
+            st = self.call("POST", "/api/reset", {"scenario": file, "use_models": False})["state"]
+            self.assertEqual(st["scenario"]["hospital"], size)
+            self.assertTrue(st["plan"], f"{file}: the first decision should plan something")
+        st = self.call("POST", "/api/reset", {"scenario": "pdf_example.json", "use_models": False})["state"]
+        self.assertEqual(st["scenario"]["hospital"], "small")
+
     def test_state_shape(self):
         st = self.call("GET", "/api/state")
         for key in ("scenario", "patients", "resources", "plan", "next_action", "executed", "allocation",

@@ -160,6 +160,7 @@ class Api:
             d = json.loads(f.read_text())
             if "resources" in d:
                 out.append({"file": f.name, "name": d.get("name", f.stem), "notes": d.get("notes", []),
+                            "hospital": d.get("hospital", "small"),
                             "patients": len(d.get("patients", [])), "events": len(d.get("events", []))})
         return {"scenarios": out, "current": self.scenario_file}
 
@@ -207,7 +208,8 @@ class Api:
                               "status": status, "held_by": held})
         latest = ag.cycles[-1] if ag.cycles else None
         return {
-            "scenario": {"file": self.scenario_file, "name": ag.scenario.name, "notes": ag.scenario.notes},
+            "scenario": {"file": self.scenario_file, "name": ag.scenario.name, "notes": ag.scenario.notes,
+                         "hospital": ag.scenario.hospital},
             "use_models": ag.use_models,
             "models": {"ml": ag.ml is not None, "dl": ag.dl is not None},
             "step": len(ag.executed),

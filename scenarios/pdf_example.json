@@ -1,4 +1,5 @@
 {
+  "hospital": "small",
   "name": "PDF end-to-end example",
   "notes": [
     "Patients, resources and the two predictions for P1 come from the project PDF (Complete end-to-end example).",

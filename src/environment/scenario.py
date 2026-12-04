@@ -59,6 +59,7 @@ class Scenario:
     surge_day: bool = False
     diversion: bool = False
     notes: list[str] = field(default_factory=list)
+    hospital: str = "small"                  # floor plan the web game draws: small, medium or big
 
     def patient(self, pid: str) -> Patient:
         return next(p for p in self.patients if p.pid == pid)
@@ -94,6 +95,7 @@ class Scenario:
             surge_day=d.get("surge_day", False),
             diversion=d.get("diversion", False),
             notes=d.get("notes", []),
+            hospital=d.get("hospital", "small"),
         )
 
     def to_json(self) -> dict[str, Any]:
@@ -110,4 +112,5 @@ class Scenario:
             "surge_day": self.surge_day,
             "diversion": self.diversion,
             "notes": self.notes,
+            "hospital": self.hospital,
         }

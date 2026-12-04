@@ -8,6 +8,7 @@ const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const pct = p => `${Math.round(p * 100)} %`;
+const years = a => (a == null ? '?' : Math.floor(a));   // dataset ages can be fractional
 const LAYER_CLASS = { 'L1 findings': 'l1', 'L2 evidence': 'l2', 'L3 risk': 'l3', 'L4 needs': 'l4', 'L4 matching': 'l4' };
 const LAYER_NAME = { 'L1 findings': 'Findings', 'L2 evidence': 'Evidence', 'L3 risk': 'Risk', 'L4 needs': 'Needs', 'L4 matching': 'Possible resources' };
 const EXAMPLE = {
@@ -47,6 +48,10 @@ const map = new HospitalMap($('#map'), {
   onSelectPatient: pid => selectPatient(pid),
   onResourceClick: (rid, e) => openResourceMenu(rid, e),
 });
+map.onViewChange = zoomed => $('.zoom-tools').classList.toggle('zoomed', zoomed);
+$('#zoom-in').onclick = () => map.zoomBy(1 / 1.3);
+$('#zoom-out').onclick = () => map.zoomBy(1.3);
+$('#zoom-fit').onclick = () => map.fit();
 
 function risky(level) { return RISK[level] || '#9aa8b3'; }
 
@@ -64,6 +69,7 @@ function render(opts = {}) {
   if (!s) return;
   const next = s.plan[0];
   if (opts.arrivals?.length) sfx.play('siren');
+  $('.stage').dataset.size = s.scenario?.hospital || 'small';
   map.render(s, { arrivals: opts.arrivals || [], highlight: next ? next.args : [], showLines: $('#lines-toggle').checked });
   $('#scenario-name').textContent = s.use_models ? s.scenario.name : `${s.scenario.name}, with the scenario's written predictions`;
   $('#stat-step').textContent = s.step;
@@ -99,7 +105,7 @@ function renderRoster() {
       return `<span>${k.toUpperCase()}</span><span class="bar"><i style="width:${v[1] * 100}%;--c:${risky(v[0])}"></i></span><span class="${v[1] < conf ? 'low-conf' : ''}">${v[0]} ${v[1].toFixed(2)}</span>`;
     }).join('');
     return `<button class="pcard ${app.selected === p.pid ? 'selected' : ''}" style="--c:${risky(p.risk)}" data-pid="${p.pid}">
-      <div class="pcard-top"><span class="pcard-id">${p.pid}</span><span class="pcard-who">${p.age ?? '?'} y${p.sex ? `, ${p.sex === 'f' ? 'F' : 'M'}` : ''}</span>
+      <div class="pcard-top"><span class="pcard-id">${p.pid}</span><span class="pcard-who">${years(p.age)} y${p.sex ? `, ${p.sex === 'f' ? 'F' : 'M'}` : ''}</span>
       <span class="risk-chip" style="--c:${risky(p.risk)}">${p.risk || 'Unrated'}</span></div>
       <div class="pcard-status">${esc(status)}${p.flags.urgent_evaluation && p.status === 'waiting' ? ', urgent evaluation' : ''}</div>
       <div class="pcard-vitals">${vit}</div>
@@ -410,7 +416,7 @@ async function refreshChart() {
   const plan = a ? `Bed ${a.bed}, doctor ${a.doctor}${a.nurse ? `, nurse ${a.nurse}` : ''}${Object.values(a.equipment).length ? `, ${Object.values(a.equipment).join(', ')}` : ''}` : d.left_waiting ? 'Left waiting this round: not enough free resources.' : 'Already in care.';
   $('#tab-chart').innerHTML = `
     <div class="chart-head"><h3>${pid}</h3><span class="risk-chip" style="--c:${risky(d.risk)};margin-left:0">${d.risk || 'Unrated'}</span>
-      <span class="pcard-who">${d.age ?? '?'} years${d.sex ? `, ${d.sex === 'f' ? 'female' : 'male'}` : ''}, ${d.status === 'waiting' ? 'waiting' : 'in care'}</span></div>
+      <span class="pcard-who">${years(d.age)} years${d.sex ? `, ${d.sex === 'f' ? 'female' : 'male'}` : ''}, ${d.status === 'waiting' ? 'waiting' : 'in care'}</span></div>
     <p class="line-item">${esc([...d.symptoms, ...d.conditions].map(s => s.replace(/_/g, ' ')).join(', ') || 'No symptoms or history recorded')}</p>
     <div class="block"><div class="block-head"><span class="block-tag">Block 1</span><h3>Vital signs</h3></div><div class="vitals-grid">${vitals || '<p class="empty">No vitals recorded.</p>'}</div></div>
     <div class="block"><div class="block-head"><span class="block-tag">Block 3</span><h3>Risk estimates</h3></div>${probs}</div>
@@ -568,7 +574,8 @@ async function start() {
   try {
     [app.meta, app.state, app.demo] = await Promise.all([api('GET', '/api/meta'), api('GET', '/api/state'), api('GET', '/api/demo')]);
     const sc = await api('GET', '/api/scenarios');
-    $('#scenario-select').innerHTML = sc.scenarios.map(s => `<option value="${s.file}" ${s.file === sc.current ? 'selected' : ''}>${esc(s.name)}</option>`).join('');
+    app.scenarios = sc.scenarios;
+    renderHospitalPicker(app.state.scenario.hospital || 'small', sc.current);
     const last = app.state.cycles.at(-1);
     if (last) { app.cycle = await api('GET', `/api/cycles/${last.number}`); app.lastNotes = app.cycle.search?.astar?.announcements || []; }
     $('#footer').textContent = app.meta.disclaimer;
@@ -595,6 +602,29 @@ function setMenu(open) {
 $('#sim-btn').onclick = () => setMenu($('#sim-menu').hidden);
 document.addEventListener('click', e => { if (!$('#sim-menu').hidden && !e.target.closest('.menu-wrap')) setMenu(false); });
 $('#scenario-select').onchange = () => { setMenu(false); reset(); };
+
+// ====================================================================== hospital picker: the scenario carries the hospital
+const HOSPITAL_HINT = {
+  small: 'The PDF example and hand-written stories: 4 or 5 beds.',
+  medium: 'A real facility from the HLT-010 dataset: 13 beds, night shift.',
+  big: 'A real facility from the HLT-010 dataset: 25 beds, imaging, day shift.',
+};
+function renderHospitalPicker(size, current) {
+  for (const b of $$('#hospital-picker button')) {
+    const has = app.scenarios.some(s => s.hospital === b.dataset.size);
+    b.setAttribute('aria-checked', String(b.dataset.size === size));
+    b.disabled = !has;
+  }
+  $('#hospital-hint').textContent = HOSPITAL_HINT[size] || '';
+  $('#scenario-select').innerHTML = app.scenarios.filter(s => (s.hospital || 'small') === size)
+    .map(s => `<option value="${s.file}" ${s.file === current ? 'selected' : ''}>${esc(s.name)}</option>`).join('');
+}
+$$('#hospital-picker button').forEach(b => b.addEventListener('click', () => {
+  if (b.getAttribute('aria-checked') === 'true') return;
+  renderHospitalPicker(b.dataset.size);   // the first scenario of that hospital is selected
+  setMenu(false);
+  reset();
+}));
 $('#lines-toggle').onchange = () => render();
 $('#admit-btn').onclick = openAdmit;
 $('#example-btn').onclick = fillExample;

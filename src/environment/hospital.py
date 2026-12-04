@@ -79,6 +79,7 @@ def from_hospital_data(
     patient_mix: Iterable[str] = DEFAULT_MIX,
     extra_specialists: Iterable[str] = (),
     seed: int = 0,
+    hospital: str = "small",
 ) -> Scenario:
     caps = {**DEFAULT_CAPS, **(caps or {})}
     notes: list[str] = []
@@ -126,7 +127,9 @@ def from_hospital_data(
     eq = _read("equipment")
     eq = eq[(eq.facility_id == facility) & (eq.record_date == date)].sort_values("asset_id")
     for cls, (etype, prefix) in EQUIPMENT_TYPES.items():
-        assets = eq[eq.equipment_class == cls].head(caps["equipment_per_type"])
+        per = caps["equipment_per_type"]   # one number for every type, or {type: number} with "default"
+        keep = per.get(etype, per.get("default", 2)) if isinstance(per, dict) else per
+        assets = eq[eq.equipment_class == cls].head(keep)
         for i, (_, a) in enumerate(assets.iterrows(), 1):
             down = bool(a.failure_flag) or bool(a.unplanned_downtime_flag)
             resources.append(Resource(f"{prefix}{i}", "equipment", etype, available=not down,
@@ -143,4 +146,5 @@ def from_hospital_data(
         surge_day=bool(day.surge_day_flag),
         diversion=bool(day.diversion_flag),
         notes=notes,
+        hospital=hospital,
     )

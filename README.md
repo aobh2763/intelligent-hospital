@@ -35,6 +35,13 @@ bed, and ambulances bring new arrivals.
   three ambulances. Two critical patients fill both ICU beds, one patient
   goes home, the cardiac patient stabilises, and the third ambulance (a road
   accident) makes the agent move that patient out of the ICU to free a bed.
+- **Three hospitals** (Simulation menu, Hospital): each scenario names its
+  hospital. *Small* is the floor plan above (PDF example, ICU reallocation,
+  Ambulance arrivals). *Medium* (13 beds, night shift) and *Big* (25 beds,
+  imaging room) are real facilities from the HLT-010 dataset, with their staff
+  on shift and their broken equipment that day, plus scripted ambulances.
+  Scroll on the map to zoom, drag to move, "Fit" to see it all. Rebuild them
+  with `poetry run python src/make_hospital_scenarios.py`.
 - **Option 2, your own patient:** "Admit a patient" opens the triage desk
   (or "Load an example patient"). The ML/DL estimates and what the agent
   changed are shown at once, then the patient arrives by ambulance.

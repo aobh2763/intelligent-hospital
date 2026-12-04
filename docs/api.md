@@ -25,7 +25,7 @@ poetry run python src/web_server.py --port 8080 --scenario icu_reallocation.json
 | Method | Path | Body | Returns |
 | --- | --- | --- | --- |
 | GET | `/api/meta` | | vocabularies, vital ranges, thresholds, model availability |
-| GET | `/api/scenarios` | | scenario files you can reset to |
+| GET | `/api/scenarios` | | scenario files you can reset to, each with its `hospital` (`small`, `medium` or `big`) |
 | GET | `/api/state` | | everything the screen shows (below) |
 | POST | `/api/reset` | `{scenario, use_models, empty}` | `{cycle, state}`: a fresh agent and its first deliberation |
 | POST | `/api/step` | | `{kind, action, cycle, state}`: execute the next action (or deliberate if something changed) |
@@ -52,7 +52,7 @@ no scripted events.
 
 ```json
 {
-  "scenario": {"file": "pdf_example.json", "name": "PDF end-to-end example", "notes": ["..."]},
+  "scenario": {"file": "pdf_example.json", "name": "PDF end-to-end example", "notes": ["..."], "hospital": "small"},
   "use_models": true,
   "models": {"ml": true, "dl": true},
   "step": 7,                                   // actions executed so far

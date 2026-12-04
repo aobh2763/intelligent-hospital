@@ -1,4 +1,5 @@
 {
+  "hospital": "small",
   "name": "ICU reallocation",
   "notes": [
     "Same department as the PDF example. P5 has been in ICU1 since yesterday and has improved: Block 2 now rates them Medium, so they only need an emergency bed.",

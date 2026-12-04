@@ -1,0 +1,2208 @@
+{
+ "name": "Regional hospital (real data, FAC0001)",
+ "patients": [
+  {
+   "pid": "P1",
+   "age": 35.5,
+   "sex": "m",
+   "vitals": {
+    "hr": 144.99,
+    "rr": 37.75,
+    "map": 48.66,
+    "spo2": 86.14,
+    "temp": 38.61,
+    "lactate": 5.41
+   },
+   "history": [
+    {
+     "hr": 129.68,
+     "map": 58.27,
+     "spo2": 89.65,
+     "temp": 38.33,
+     "rr": 29.69,
+     "lactate": 4.31
+    },
+    {
+     "hr": 133.61,
+     "map": 62.0,
+     "spo2": 88.47,
+     "temp": 38.3,
+     "rr": 33.14,
+     "lactate": 3.68
+    },
+    {
+     "hr": 135.96,
+     "map": 51.74,
+     "spo2": 89.22,
+     "temp": 38.5,
+     "rr": 33.66,
+     "lactate": 4.44
+    },
+    {
+     "hr": 136.93,
+     "map": 51.04,
+     "spo2": 87.96,
+     "temp": 38.47,
+     "rr": 31.84,
+     "lactate": 4.33
+    },
+    {
+     "hr": 134.7,
+     "map": 55.24,
+     "spo2": 88.68,
+     "temp": 38.6,
+     "rr": 33.43,
+     "lactate": 4.81
+    },
+    {
+     "hr": 137.15,
+     "map": 51.96,
+     "spo2": 86.4,
+     "temp": 38.73,
+     "rr": 34.09,
+     "lactate": 4.94
+    },
+    {
+     "hr": 136.82,
+     "map": 52.63,
+     "spo2": 88.09,
+     "temp": 38.67,
+     "rr": 35.32,
+     "lactate": 5.73
+    },
+    {
+     "hr": 140.84,
+     "map": 44.91,
+     "spo2": 86.24,
+     "temp": 38.6,
+     "rr": 36.79,
+     "lactate": 6.05
+    },
+    {
+     "hr": 143.49,
+     "map": 44.65,
+     "spo2": 87.29,
+     "temp": 38.72,
+     "rr": 38.35,
+     "lactate": 5.24
+    },
+    {
+     "hr": 144.99,
+     "map": 48.66,
+     "spo2": 86.14,
+     "temp": 38.61,
+     "rr": 37.75,
+     "lactate": 5.41
+    }
+   ],
+   "symptoms": [],
+   "conditions": [],
+   "low_bp": false,
+   "status": "waiting",
+   "source": {
+    "dataset": "synthea",
+    "patient": "acee2148-48a1-e1c9-9e66-8a4da53d70b6",
+    "row": 76436,
+    "label": "Critical",
+    "timeseries": {
+     "dataset": "timeseries",
+     "patient": "P1016",
+     "label": "Critical"
+    }
+   },
+   "ml_features": {
+    "INCOME": 84883.0,
+    "prior_urgent_visits": 1.0,
+    "prior_visits": 7.0,
+    "prior_conditions": 13.0,
+    "prior_medications": 2.0,
+    "prior_procedures": 4.0,
+    "prior_immunizations": 1.0,
+    "prior_allergies": 0.0,
+    "prior_careplans": 2.0,
+    "prior_imaging_studies": 0.0,
+    "prior_devices": 0.0,
+    "rf_hypertension": 0.0,
+    "rf_diabetes": 0.0,
+    "rf_heart_disease": 0.0,
+    "rf_copd": 0.0,
+    "rf_obesity": 0.0,
+    "rf_smoker": 0.0,
+    "rf_stroke": 0.0,
+    "rf_ckd": 0.0,
+    "rf_cancer": 0.0,
+    "rf_asthma": 0.0,
+    "obs_Body_Height": 177.7,
+    "obs_Body_Weight": 88.9,
+    "obs_Body_mass_index_(BMI)_[Ratio]": 28.2,
+    "obs_Calcium_[Mass_volume]_in_Blood": 9.4,
+    "obs_Carbon_dioxide__total_[Moles_volume]_in_Blood": 23.9,
+    "obs_Chloride_[Moles_volume]_in_Blood": 105.9,
+    "obs_Cholesterol_[Mass_volume]_in_Serum_or_Plasma": 159.2,
+    "obs_Cholesterol_in_HDL_[Mass_volume]_in_Serum_or_Plasma": 29.2,
+    "obs_Cholesterol_in_LDL_[Mass_volume]_in_Serum_or_Plasma_by_Direct_assay": 104.9,
+    "obs_Creatinine_[Mass_volume]_in_Blood": 1.3,
+    "obs_DALY": 0.4,
+    "obs_Diastolic_Blood_Pressure": 72.0,
+    "obs_Generalized_anxiety_disorder_7_item_(GAD-7)_total_score_[Reported.PHQ]": 2.0,
+    "obs_Glomerular_filtration_rate_[Volume_Rate_Area]_in_Serum_or_Plasma_by_Creatinine-based_formula_(MDRD)_1.73_sq_M": 34.8,
+    "obs_Glucose_[Mass_volume]_in_Blood": 83.1,
+    "obs_Heart_rate": 73.0,
+    "obs_Hemoglobin_A1c_Hemoglobin.total_in_Blood": 6.0,
+    "obs_How_many_people_are_living_or_staying_at_this_address_[#]": 6.0,
+    "obs_Pain_severity_-_0-10_verbal_numeric_rating_[Score]_-_Reported": 2.0,
+    "obs_Patient_Health_Questionnaire_2_item_(PHQ-2)_total_score_[Reported]": 1.0,
+    "obs_Potassium_[Moles_volume]_in_Blood": 4.4,
+    "obs_QALY": 33.6,
+    "obs_QOLS": 1.0,
+    "obs_Respiratory_rate": 14.0,
+    "obs_Sodium_[Moles_volume]_in_Blood": 139.8,
+    "obs_Systolic_Blood_Pressure": 129.0,
+    "obs_Triglyceride_[Mass_volume]_in_Serum_or_Plasma": 125.9,
+    "obs_Urea_nitrogen_[Mass_volume]_in_Blood": 12.9,
+    "age_years": 35.0,
+    "age_months": 5.0,
+    "gender_m": 1.0,
+    "gender_f": 0.0,
+    "race": 0.0,
+    "is_hispanic": 0.0
+   }
+  },
+  {
+   "pid": "P2",
+   "age": 53.0,
+   "sex": "f",
+   "vitals": {
+    "hr": 115.78,
+    "rr": 24.12,
+    "map": 77.09,
+    "spo2": 94.0,
+    "temp": 37.83,
+    "lactate": 2.49
+   },
+   "history": [
+    {
+     "hr": 118.43,
+     "map": 76.25,
+     "spo2": 95.09,
+     "temp": 37.83,
+     "rr": 22.65,
+     "lactate": 2.29
+    },
+    {
+     "hr": 117.58,
+     "map": 78.47,
+     "spo2": 95.08,
+     "temp": 37.68,
+     "rr": 23.71,
+     "lactate": 2.28
+    },
+    {
+     "hr": 114.57,
+     "map": 74.0,
+     "spo2": 93.91,
+     "temp": 37.63,
+     "rr": 23.17,
+     "lactate": 2.63
+    },
+    {
+     "hr": 110.33,
+     "map": 76.91,
+     "spo2": 93.31,
+     "temp": 37.48,
+     "rr": 23.16,
+     "lactate": 2.58
+    },
+    {
+     "hr": 108.33,
+     "map": 77.09,
+     "spo2": 93.86,
+     "temp": 37.46,
+     "rr": 24.55,
+     "lactate": 2.07
+    },
+    {
+     "hr": 114.72,
+     "map": 73.96,
+     "spo2": 95.75,
+     "temp": 37.7,
+     "rr": 24.73,
+     "lactate": 2.05
+    },
+    {
+     "hr": 114.25,
+     "map": 77.18,
+     "spo2": 94.2,
+     "temp": 37.66,
+     "rr": 24.73,
+     "lactate": 2.44
+    },
+    {
+     "hr": 115.39,
+     "map": 78.33,
+     "spo2": 93.67,
+     "temp": 37.49,
+     "rr": 26.85,
+     "lactate": 2.44
+    },
+    {
+     "hr": 120.92,
+     "map": 76.28,
+     "spo2": 96.28,
+     "temp": 37.65,
+     "rr": 25.78,
+     "lactate": 2.3
+    },
+    {
+     "hr": 115.78,
+     "map": 77.09,
+     "spo2": 94.0,
+     "temp": 37.83,
+     "rr": 24.12,
+     "lactate": 2.49
+    }
+   ],
+   "symptoms": [],
+   "conditions": [
+    "obesity"
+   ],
+   "low_bp": false,
+   "status": "waiting",
+   "source": {
+    "dataset": "synthea",
+    "patient": "08d34088-d08b-623c-f4f3-9edf217610ec",
+    "row": 84851,
+    "label": "High",
+    "timeseries": {
+     "dataset": "timeseries",
+     "patient": "P0341",
+     "label": "High"
+    }
+   },
+   "ml_features": {
+    "INCOME": 8637.0,
+    "prior_urgent_visits": 4.0,
+    "prior_visits": 19.0,
+    "prior_conditions": 19.0,
+    "prior_medications": 1.0,
+    "prior_procedures": 18.0,
+    "prior_immunizations": 4.0,
+    "prior_allergies": 2.0,
+    "prior_careplans": 2.0,
+    "prior_imaging_studies": 0.0,
+    "prior_devices": 0.0,
+    "rf_hypertension": 0.0,
+    "rf_diabetes": 0.0,
+    "rf_heart_disease": 0.0,
+    "rf_copd": 0.0,
+    "rf_obesity": 1.0,
+    "rf_smoker": 0.0,
+    "rf_stroke": 0.0,
+    "rf_ckd": 0.0,
+    "rf_cancer": 0.0,
+    "rf_asthma": 0.0,
+    "obs_Body_Height": 172.4,
+    "obs_Body_Weight": 89.7,
+    "obs_Body_mass_index_(BMI)_[Ratio]": 30.2,
+    "obs_Calcium_[Mass_volume]_in_Blood": 9.4,
+    "obs_Carbon_dioxide__total_[Moles_volume]_in_Blood": 24.5,
+    "obs_Chloride_[Moles_volume]_in_Blood": 106.0,
+    "obs_Cholesterol_[Mass_volume]_in_Serum_or_Plasma": 184.3,
+    "obs_Cholesterol_in_HDL_[Mass_volume]_in_Serum_or_Plasma": 53.0,
+    "obs_Cholesterol_in_LDL_[Mass_volume]_in_Serum_or_Plasma_by_Direct_assay": 109.2,
+    "obs_Creatinine_[Mass_volume]_in_Blood": 2.6,
+    "obs_DALY": 15.6,
+    "obs_Diastolic_Blood_Pressure": 90.0,
+    "obs_Generalized_anxiety_disorder_7_item_(GAD-7)_total_score_[Reported.PHQ]": 3.0,
+    "obs_Glomerular_filtration_rate_[Volume_Rate_Area]_in_Serum_or_Plasma_by_Creatinine-based_formula_(MDRD)_1.73_sq_M": 27.6,
+    "obs_Glucose_[Mass_volume]_in_Blood": 84.0,
+    "obs_Heart_rate": 73.0,
+    "obs_Hemoglobin_A1c_Hemoglobin.total_in_Blood": 5.2,
+    "obs_How_many_people_are_living_or_staying_at_this_address_[#]": 3.0,
+    "obs_Pain_severity_-_0-10_verbal_numeric_rating_[Score]_-_Reported": 0.0,
+    "obs_Patient_Health_Questionnaire_2_item_(PHQ-2)_total_score_[Reported]": 2.0,
+    "obs_Potassium_[Moles_volume]_in_Blood": 4.5,
+    "obs_QALY": 35.4,
+    "obs_QOLS": 0.7,
+    "obs_Respiratory_rate": 15.0,
+    "obs_Sodium_[Moles_volume]_in_Blood": 140.1,
+    "obs_Systolic_Blood_Pressure": 132.0,
+    "obs_Triglyceride_[Mass_volume]_in_Serum_or_Plasma": 133.6,
+    "obs_Urea_nitrogen_[Mass_volume]_in_Blood": 13.5,
+    "age_years": 52.0,
+    "age_months": 11.0,
+    "gender_m": 0.0,
+    "gender_f": 1.0,
+    "race": 0.0,
+    "is_hispanic": 0.0
+   }
+  },
+  {
+   "pid": "P3",
+   "age": 82.0,
+   "sex": "m",
+   "vitals": {
+    "hr": 97.55,
+    "rr": 21.12,
+    "map": 79.44,
+    "spo2": 94.77,
+    "temp": 37.87,
+    "lactate": 1.56
+   },
+   "history": [
+    {
+     "hr": 90.0,
+     "map": 88.81,
+     "spo2": 94.84,
+     "temp": 37.49,
+     "rr": 16.88,
+     "lactate": 1.27
+    },
+    {
+     "hr": 95.44,
+     "map": 82.0,
+     "spo2": 95.36,
+     "temp": 37.69,
+     "rr": 18.48,
+     "lactate": 1.33
+    },
+    {
+     "hr": 94.08,
+     "map": 82.05,
+     "spo2": 97.79,
+     "temp": 38.0,
+     "rr": 18.7,
+     "lactate": 1.22
+    },
+    {
+     "hr": 97.19,
+     "map": 79.39,
+     "spo2": 96.89,
+     "temp": 37.68,
+     "rr": 20.88,
+     "lactate": 1.66
+    },
+    {
+     "hr": 87.91,
+     "map": 83.46,
+     "spo2": 95.0,
+     "temp": 37.87,
+     "rr": 18.81,
+     "lactate": 1.39
+    },
+    {
+     "hr": 93.66,
+     "map": 82.89,
+     "spo2": 95.44,
+     "temp": 37.66,
+     "rr": 19.25,
+     "lactate": 1.34
+    },
+    {
+     "hr": 94.79,
+     "map": 79.81,
+     "spo2": 94.82,
+     "temp": 37.7,
+     "rr": 19.62,
+     "lactate": 1.21
+    },
+    {
+     "hr": 91.16,
+     "map": 81.56,
+     "spo2": 95.75,
+     "temp": 37.82,
+     "rr": 20.6,
+     "lactate": 1.68
+    },
+    {
+     "hr": 99.85,
+     "map": 84.43,
+     "spo2": 96.15,
+     "temp": 37.68,
+     "rr": 17.77,
+     "lactate": 1.91
+    },
+    {
+     "hr": 97.55,
+     "map": 79.44,
+     "spo2": 94.77,
+     "temp": 37.87,
+     "rr": 21.12,
+     "lactate": 1.56
+    }
+   ],
+   "symptoms": [],
+   "conditions": [
+    "hypertension",
+    "diabetes",
+    "heart_disease",
+    "obesity",
+    "ckd"
+   ],
+   "low_bp": false,
+   "status": "waiting",
+   "source": {
+    "dataset": "synthea",
+    "patient": "7ba8760d-7d67-1857-7aab-38be6cece2ed",
+    "row": 52602,
+    "label": "Medium",
+    "timeseries": {
+     "dataset": "timeseries",
+     "patient": "P1920",
+     "label": "Medium"
+    }
+   },
+   "ml_features": {
+    "INCOME": 72413.0,
+    "prior_urgent_visits": 6.0,
+    "prior_visits": 103.0,
+    "prior_conditions": 43.0,
+    "prior_medications": 106.0,
+    "prior_procedures": 151.0,
+    "prior_immunizations": 2.0,
+    "prior_allergies": 2.0,
+    "prior_careplans": 5.0,
+    "prior_imaging_studies": 0.0,
+    "prior_devices": 11.0,
+    "rf_hypertension": 1.0,
+    "rf_diabetes": 1.0,
+    "rf_heart_disease": 1.0,
+    "rf_copd": 0.0,
+    "rf_obesity": 1.0,
+    "rf_smoker": 0.0,
+    "rf_stroke": 0.0,
+    "rf_ckd": 1.0,
+    "rf_cancer": 0.0,
+    "rf_asthma": 0.0,
+    "obs_Body_Height": 177.7,
+    "obs_Body_Weight": 89.2,
+    "obs_Body_mass_index_(BMI)_[Ratio]": 28.3,
+    "obs_Calcium_[Mass_volume]_in_Blood": 9.3,
+    "obs_Carbon_dioxide__total_[Moles_volume]_in_Blood": 20.7,
+    "obs_Chloride_[Moles_volume]_in_Blood": 110.9,
+    "obs_Cholesterol_[Mass_volume]_in_Serum_or_Plasma": 181.7,
+    "obs_Cholesterol_in_HDL_[Mass_volume]_in_Serum_or_Plasma": 54.0,
+    "obs_Cholesterol_in_LDL_[Mass_volume]_in_Serum_or_Plasma_by_Direct_assay": 113.6,
+    "obs_Creatinine_[Mass_volume]_in_Blood": 0.8,
+    "obs_DALY": 17.4,
+    "obs_Diastolic_Blood_Pressure": 71.0,
+    "obs_Generalized_anxiety_disorder_7_item_(GAD-7)_total_score_[Reported.PHQ]": 0.0,
+    "obs_Glomerular_filtration_rate_[Volume_Rate_Area]_in_Serum_or_Plasma_by_Creatinine-based_formula_(MDRD)_1.73_sq_M": 12.6,
+    "obs_Glucose_[Mass_volume]_in_Blood": 84.5,
+    "obs_Heart_rate": 95.0,
+    "obs_Hemoglobin_A1c_Hemoglobin.total_in_Blood": 4.1,
+    "obs_How_many_people_are_living_or_staying_at_this_address_[#]": 6.0,
+    "obs_Pain_severity_-_0-10_verbal_numeric_rating_[Score]_-_Reported": 4.0,
+    "obs_Patient_Health_Questionnaire_2_item_(PHQ-2)_total_score_[Reported]": 0.0,
+    "obs_Potassium_[Moles_volume]_in_Blood": 4.1,
+    "obs_QALY": 62.6,
+    "obs_QOLS": 0.6,
+    "obs_Respiratory_rate": 14.0,
+    "obs_Sodium_[Moles_volume]_in_Blood": 143.2,
+    "obs_Systolic_Blood_Pressure": 101.0,
+    "obs_Triglyceride_[Mass_volume]_in_Serum_or_Plasma": 143.9,
+    "obs_Urea_nitrogen_[Mass_volume]_in_Blood": 16.0,
+    "age_years": 81.0,
+    "age_months": 11.0,
+    "gender_m": 1.0,
+    "gender_f": 0.0,
+    "race": 1.0,
+    "is_hispanic": 0.0
+   }
+  },
+  {
+   "pid": "P4",
+   "age": 64.1,
+   "sex": "m",
+   "vitals": {
+    "hr": 86.47,
+    "rr": 17.82,
+    "temp": 36.53,
+    "map": 89.15,
+    "spo2": 98.7,
+    "lactate": 1.13
+   },
+   "history": [
+    {
+     "hr": 80.77,
+     "map": 89.95,
+     "spo2": 99.11,
+     "temp": 36.51,
+     "rr": 16.87,
+     "lactate": 1.77
+    },
+    {
+     "hr": 80.7,
+     "map": 88.76,
+     "spo2": 97.92,
+     "temp": 36.67,
+     "rr": 17.29,
+     "lactate": 0.28
+    },
+    {
+     "hr": 83.51,
+     "map": 89.79,
+     "spo2": 97.68,
+     "temp": 36.62,
+     "rr": 17.5,
+     "lactate": 1.31
+    },
+    {
+     "hr": 84.31,
+     "map": 88.71,
+     "spo2": 98.73,
+     "temp": 36.63,
+     "rr": 19.67,
+     "lactate": 1.3
+    },
+    {
+     "hr": 88.29,
+     "map": 90.02,
+     "spo2": 98.71,
+     "temp": 36.57,
+     "rr": 17.32,
+     "lactate": 1.12
+    },
+    {
+     "hr": 86.74,
+     "map": 85.92,
+     "spo2": 99.05,
+     "temp": 36.54,
+     "rr": 17.83,
+     "lactate": 1.33
+    },
+    {
+     "hr": 86.74,
+     "map": 82.35,
+     "spo2": 98.82,
+     "temp": 36.77,
+     "rr": 17.23,
+     "lactate": 1.06
+    },
+    {
+     "hr": 85.63,
+     "map": 87.95,
+     "spo2": 97.6,
+     "temp": 36.68,
+     "rr": 18.26,
+     "lactate": 1.04
+    },
+    {
+     "hr": 82.66,
+     "map": 85.99,
+     "spo2": 98.08,
+     "temp": 36.34,
+     "rr": 18.04,
+     "lactate": 0.9
+    },
+    {
+     "hr": 86.47,
+     "map": 89.15,
+     "spo2": 98.7,
+     "temp": 36.53,
+     "rr": 17.82,
+     "lactate": 1.13
+    }
+   ],
+   "symptoms": [],
+   "conditions": [
+    "hypertension",
+    "diabetes",
+    "obesity",
+    "ckd"
+   ],
+   "low_bp": false,
+   "status": "waiting",
+   "source": {
+    "dataset": "synthea",
+    "patient": "02cd2d7a-7681-cf65-5bb4-a4acc4d231de",
+    "row": 87834,
+    "label": "Low",
+    "timeseries": {
+     "dataset": "timeseries",
+     "patient": "P1738",
+     "label": "Low"
+    }
+   },
+   "ml_features": {
+    "INCOME": 17430.0,
+    "prior_urgent_visits": 9.0,
+    "prior_visits": 307.0,
+    "prior_conditions": 43.0,
+    "prior_medications": 69.0,
+    "prior_procedures": 301.0,
+    "prior_immunizations": 3.0,
+    "prior_allergies": 0.0,
+    "prior_careplans": 5.0,
+    "prior_imaging_studies": 1.0,
+    "prior_devices": 1.0,
+    "rf_hypertension": 1.0,
+    "rf_diabetes": 1.0,
+    "rf_heart_disease": 0.0,
+    "rf_copd": 0.0,
+    "rf_obesity": 1.0,
+    "rf_smoker": 0.0,
+    "rf_stroke": 0.0,
+    "rf_ckd": 1.0,
+    "rf_cancer": 0.0,
+    "rf_asthma": 0.0,
+    "obs_Body_Height": 173.7,
+    "obs_Body_Weight": 95.1,
+    "obs_Body_mass_index_(BMI)_[Ratio]": 31.5,
+    "obs_Calcium_[Mass_volume]_in_Blood": 10.0,
+    "obs_Carbon_dioxide__total_[Moles_volume]_in_Blood": 23.2,
+    "obs_Chloride_[Moles_volume]_in_Blood": 106.8,
+    "obs_Cholesterol_[Mass_volume]_in_Serum_or_Plasma": 188.6,
+    "obs_Cholesterol_in_HDL_[Mass_volume]_in_Serum_or_Plasma": 67.2,
+    "obs_Cholesterol_in_LDL_[Mass_volume]_in_Serum_or_Plasma_by_Direct_assay": 149.8,
+    "obs_Creatinine_[Mass_volume]_in_Blood": 2.8,
+    "obs_DALY": 19.7,
+    "obs_Diastolic_Blood_Pressure": 71.0,
+    "obs_Generalized_anxiety_disorder_7_item_(GAD-7)_total_score_[Reported.PHQ]": 3.0,
+    "obs_Glomerular_filtration_rate_[Volume_Rate_Area]_in_Serum_or_Plasma_by_Creatinine-based_formula_(MDRD)_1.73_sq_M": 11.5,
+    "obs_Glucose_[Mass_volume]_in_Blood": 72.9,
+    "obs_Heart_rate": 90.0,
+    "obs_Hemoglobin_A1c_Hemoglobin.total_in_Blood": 5.2,
+    "obs_How_many_people_are_living_or_staying_at_this_address_[#]": 2.0,
+    "obs_Pain_severity_-_0-10_verbal_numeric_rating_[Score]_-_Reported": 6.0,
+    "obs_Patient_Health_Questionnaire_2_item_(PHQ-2)_total_score_[Reported]": 1.0,
+    "obs_Potassium_[Moles_volume]_in_Blood": 4.3,
+    "obs_QALY": 43.3,
+    "obs_QOLS": 0.0,
+    "obs_Respiratory_rate": 13.0,
+    "obs_Sodium_[Moles_volume]_in_Blood": 142.3,
+    "obs_Systolic_Blood_Pressure": 110.0,
+    "obs_Triglyceride_[Mass_volume]_in_Serum_or_Plasma": 195.7,
+    "obs_Urea_nitrogen_[Mass_volume]_in_Blood": 7.2,
+    "age_years": 64.0,
+    "age_months": 1.0,
+    "gender_m": 1.0,
+    "gender_f": 0.0,
+    "race": 1.0,
+    "is_hispanic": 0.0
+   }
+  },
+  {
+   "pid": "P5",
+   "age": 77.2,
+   "sex": "f",
+   "vitals": {
+    "hr": 92.12,
+    "rr": 19.43,
+    "map": 76.64,
+    "spo2": 96.63,
+    "temp": 37.49,
+    "lactate": 2.05
+   },
+   "history": [
+    {
+     "hr": 91.52,
+     "map": 79.63,
+     "spo2": 97.25,
+     "temp": 37.26,
+     "rr": 17.27,
+     "lactate": 2.24
+    },
+    {
+     "hr": 90.92,
+     "map": 78.82,
+     "spo2": 96.97,
+     "temp": 37.15,
+     "rr": 15.73,
+     "lactate": 1.56
+    },
+    {
+     "hr": 94.41,
+     "map": 80.35,
+     "spo2": 97.25,
+     "temp": 37.13,
+     "rr": 17.06,
+     "lactate": 1.93
+    },
+    {
+     "hr": 93.28,
+     "map": 78.44,
+     "spo2": 96.13,
+     "temp": 37.16,
+     "rr": 15.97,
+     "lactate": 1.8
+    },
+    {
+     "hr": 99.83,
+     "map": 75.02,
+     "spo2": 96.65,
+     "temp": 37.37,
+     "rr": 18.77,
+     "lactate": 1.89
+    },
+    {
+     "hr": 98.38,
+     "map": 74.45,
+     "spo2": 97.81,
+     "temp": 37.26,
+     "rr": 17.72,
+     "lactate": 2.25
+    },
+    {
+     "hr": 94.59,
+     "map": 78.57,
+     "spo2": 97.96,
+     "temp": 37.04,
+     "rr": 16.31,
+     "lactate": 2.37
+    },
+    {
+     "hr": 89.75,
+     "map": 73.79,
+     "spo2": 98.77,
+     "temp": 37.25,
+     "rr": 17.64,
+     "lactate": 2.2
+    },
+    {
+     "hr": 96.17,
+     "map": 75.86,
+     "spo2": 97.11,
+     "temp": 37.6,
+     "rr": 15.67,
+     "lactate": 1.9
+    },
+    {
+     "hr": 92.12,
+     "map": 76.64,
+     "spo2": 96.63,
+     "temp": 37.49,
+     "rr": 19.43,
+     "lactate": 2.05
+    }
+   ],
+   "symptoms": [],
+   "conditions": [
+    "hypertension",
+    "diabetes",
+    "heart_disease",
+    "obesity",
+    "ckd"
+   ],
+   "low_bp": false,
+   "status": "waiting",
+   "source": {
+    "dataset": "synthea",
+    "patient": "e5b50209-e1cc-c90b-ad64-8a99de0273de",
+    "row": 95082,
+    "label": "Medium",
+    "timeseries": {
+     "dataset": "timeseries",
+     "patient": "P0754",
+     "label": "Medium"
+    }
+   },
+   "ml_features": {
+    "INCOME": 69906.0,
+    "prior_urgent_visits": 3.0,
+    "prior_visits": 50.0,
+    "prior_conditions": 59.0,
+    "prior_medications": 50.0,
+    "prior_procedures": 189.0,
+    "prior_immunizations": 2.0,
+    "prior_allergies": 0.0,
+    "prior_careplans": 5.0,
+    "prior_imaging_studies": 8.0,
+    "prior_devices": 13.0,
+    "rf_hypertension": 1.0,
+    "rf_diabetes": 1.0,
+    "rf_heart_disease": 1.0,
+    "rf_copd": 0.0,
+    "rf_obesity": 1.0,
+    "rf_smoker": 0.0,
+    "rf_stroke": 0.0,
+    "rf_ckd": 1.0,
+    "rf_cancer": 0.0,
+    "rf_asthma": 0.0,
+    "obs_Body_Height": 161.4,
+    "obs_Body_Weight": 72.9,
+    "obs_Body_mass_index_(BMI)_[Ratio]": 28.0,
+    "obs_Calcium_[Mass_volume]_in_Blood": 8.8,
+    "obs_Carbon_dioxide__total_[Moles_volume]_in_Blood": 24.1,
+    "obs_Chloride_[Moles_volume]_in_Blood": 108.3,
+    "obs_Cholesterol_[Mass_volume]_in_Serum_or_Plasma": 177.4,
+    "obs_Cholesterol_in_HDL_[Mass_volume]_in_Serum_or_Plasma": 47.7,
+    "obs_Cholesterol_in_LDL_[Mass_volume]_in_Serum_or_Plasma_by_Direct_assay": 89.6,
+    "obs_Creatinine_[Mass_volume]_in_Blood": 3.0,
+    "obs_DALY": 6.5,
+    "obs_Diastolic_Blood_Pressure": 90.0,
+    "obs_Generalized_anxiety_disorder_7_item_(GAD-7)_total_score_[Reported.PHQ]": 2.0,
+    "obs_Glomerular_filtration_rate_[Volume_Rate_Area]_in_Serum_or_Plasma_by_Creatinine-based_formula_(MDRD)_1.73_sq_M": 50.1,
+    "obs_Glucose_[Mass_volume]_in_Blood": 67.5,
+    "obs_Heart_rate": 72.0,
+    "obs_Hemoglobin_A1c_Hemoglobin.total_in_Blood": 3.2,
+    "obs_How_many_people_are_living_or_staying_at_this_address_[#]": 6.0,
+    "obs_Pain_severity_-_0-10_verbal_numeric_rating_[Score]_-_Reported": 4.0,
+    "obs_Patient_Health_Questionnaire_2_item_(PHQ-2)_total_score_[Reported]": 2.0,
+    "obs_Potassium_[Moles_volume]_in_Blood": 3.7,
+    "obs_QALY": 69.5,
+    "obs_QOLS": 0.6,
+    "obs_Respiratory_rate": 15.0,
+    "obs_Sodium_[Moles_volume]_in_Blood": 142.5,
+    "obs_Systolic_Blood_Pressure": 113.0,
+    "obs_Triglyceride_[Mass_volume]_in_Serum_or_Plasma": 160.9,
+    "obs_Urea_nitrogen_[Mass_volume]_in_Blood": 10.4,
+    "age_years": 77.0,
+    "age_months": 2.0,
+    "gender_m": 0.0,
+    "gender_f": 1.0,
+    "race": 0.0,
+    "is_hispanic": 0.0
+   }
+  },
+  {
+   "pid": "P6",
+   "age": 54.6,
+   "sex": "m",
+   "vitals": {
+    "hr": 110.72,
+    "map": 71.94,
+    "spo2": 93.3,
+    "temp": 37.8,
+    "rr": 22.19,
+    "lactate": 1.79
+   },
+   "history": [
+    {
+     "hr": 113.55,
+     "map": 70.01,
+     "spo2": 93.53,
+     "temp": 37.74,
+     "rr": 22.75,
+     "lactate": 2.25
+    },
+    {
+     "hr": 110.68,
+     "map": 66.62,
+     "spo2": 93.32,
+     "temp": 37.75,
+     "rr": 23.52,
+     "lactate": 2.34
+    },
+    {
+     "hr": 112.8,
+     "map": 70.56,
+     "spo2": 94.81,
+     "temp": 37.89,
+     "rr": 23.55,
+     "lactate": 2.06
+    },
+    {
+     "hr": 111.34,
+     "map": 70.78,
+     "spo2": 94.26,
+     "temp": 37.68,
+     "rr": 24.54,
+     "lactate": 2.12
+    },
+    {
+     "hr": 111.66,
+     "map": 68.96,
+     "spo2": 93.94,
+     "temp": 37.67,
+     "rr": 25.35,
+     "lactate": 2.08
+    },
+    {
+     "hr": 111.92,
+     "map": 75.9,
+     "spo2": 94.18,
+     "temp": 38.01,
+     "rr": 22.02,
+     "lactate": 1.94
+    },
+    {
+     "hr": 113.34,
+     "map": 71.08,
+     "spo2": 93.26,
+     "temp": 37.8,
+     "rr": 23.62,
+     "lactate": 1.76
+    },
+    {
+     "hr": 112.96,
+     "map": 72.74,
+     "spo2": 95.01,
+     "temp": 37.89,
+     "rr": 20.29,
+     "lactate": 2.5
+    },
+    {
+     "hr": 108.45,
+     "map": 72.15,
+     "spo2": 93.32,
+     "temp": 37.7,
+     "rr": 21.73,
+     "lactate": 2.44
+    },
+    {
+     "hr": 110.72,
+     "map": 71.94,
+     "spo2": 93.3,
+     "temp": 37.8,
+     "rr": 22.19,
+     "lactate": 1.79
+    }
+   ],
+   "symptoms": [],
+   "conditions": [
+    "diabetes",
+    "obesity"
+   ],
+   "low_bp": false,
+   "status": "waiting",
+   "source": {
+    "dataset": "synthea",
+    "patient": "fd39dc95-f4af-c656-b6e7-ef90836e1fd3",
+    "row": 30138,
+    "label": "High",
+    "timeseries": {
+     "dataset": "timeseries",
+     "patient": "P1829",
+     "label": "High"
+    }
+   },
+   "ml_features": {
+    "INCOME": 27049.0,
+    "prior_urgent_visits": 0.0,
+    "prior_visits": 5.0,
+    "prior_conditions": 6.0,
+    "prior_medications": 0.0,
+    "prior_procedures": 0.0,
+    "prior_immunizations": 0.0,
+    "prior_allergies": 0.0,
+    "prior_careplans": 1.0,
+    "prior_imaging_studies": 0.0,
+    "prior_devices": 1.0,
+    "rf_hypertension": 0.0,
+    "rf_diabetes": 1.0,
+    "rf_heart_disease": 0.0,
+    "rf_copd": 0.0,
+    "rf_obesity": 1.0,
+    "rf_smoker": 0.0,
+    "rf_stroke": 0.0,
+    "rf_ckd": 0.0,
+    "rf_cancer": 0.0,
+    "rf_asthma": 0.0,
+    "obs_Body_Height": 171.1,
+    "obs_Body_Weight": 83.3,
+    "obs_Body_mass_index_(BMI)_[Ratio]": 28.3,
+    "obs_Calcium_[Mass_volume]_in_Blood": 9.4,
+    "obs_Carbon_dioxide__total_[Moles_volume]_in_Blood": 24.5,
+    "obs_Chloride_[Moles_volume]_in_Blood": 106.0,
+    "obs_Cholesterol_[Mass_volume]_in_Serum_or_Plasma": 184.3,
+    "obs_Cholesterol_in_HDL_[Mass_volume]_in_Serum_or_Plasma": 53.0,
+    "obs_Cholesterol_in_LDL_[Mass_volume]_in_Serum_or_Plasma_by_Direct_assay": 109.2,
+    "obs_Creatinine_[Mass_volume]_in_Blood": 2.6,
+    "obs_DALY": 0.2,
+    "obs_Diastolic_Blood_Pressure": 79.0,
+    "obs_Generalized_anxiety_disorder_7_item_(GAD-7)_total_score_[Reported.PHQ]": 2.0,
+    "obs_Glomerular_filtration_rate_[Volume_Rate_Area]_in_Serum_or_Plasma_by_Creatinine-based_formula_(MDRD)_1.73_sq_M": 27.6,
+    "obs_Glucose_[Mass_volume]_in_Blood": 84.0,
+    "obs_Heart_rate": 80.0,
+    "obs_Hemoglobin_A1c_Hemoglobin.total_in_Blood": 5.2,
+    "obs_How_many_people_are_living_or_staying_at_this_address_[#]": 5.0,
+    "obs_Pain_severity_-_0-10_verbal_numeric_rating_[Score]_-_Reported": 3.0,
+    "obs_Patient_Health_Questionnaire_2_item_(PHQ-2)_total_score_[Reported]": 1.0,
+    "obs_Potassium_[Moles_volume]_in_Blood": 4.5,
+    "obs_QALY": 52.8,
+    "obs_QOLS": 1.0,
+    "obs_Respiratory_rate": 14.0,
+    "obs_Sodium_[Moles_volume]_in_Blood": 140.1,
+    "obs_Systolic_Blood_Pressure": 119.0,
+    "obs_Triglyceride_[Mass_volume]_in_Serum_or_Plasma": 133.6,
+    "obs_Urea_nitrogen_[Mass_volume]_in_Blood": 13.5,
+    "age_years": 54.0,
+    "age_months": 7.0,
+    "gender_m": 1.0,
+    "gender_f": 0.0,
+    "race": 0.0,
+    "is_hispanic": 0.0
+   }
+  },
+  {
+   "pid": "P7",
+   "age": 45.9,
+   "sex": "f",
+   "vitals": {
+    "hr": 98.5,
+    "map": 78.62,
+    "spo2": 96.58,
+    "temp": 37.3,
+    "rr": 20.56,
+    "lactate": 1.82
+   },
+   "history": [
+    {
+     "hr": 94.43,
+     "map": 84.87,
+     "spo2": 97.14,
+     "temp": 37.26,
+     "rr": 15.35,
+     "lactate": 2.06
+    },
+    {
+     "hr": 94.29,
+     "map": 82.79,
+     "spo2": 95.99,
+     "temp": 37.17,
+     "rr": 19.15,
+     "lactate": 2.04
+    },
+    {
+     "hr": 97.22,
+     "map": 82.47,
+     "spo2": 97.05,
+     "temp": 37.25,
+     "rr": 17.48,
+     "lactate": 1.71
+    },
+    {
+     "hr": 95.47,
+     "map": 82.02,
+     "spo2": 96.42,
+     "temp": 37.35,
+     "rr": 16.87,
+     "lactate": 1.88
+    },
+    {
+     "hr": 95.13,
+     "map": 79.24,
+     "spo2": 95.53,
+     "temp": 37.13,
+     "rr": 18.83,
+     "lactate": 1.4
+    },
+    {
+     "hr": 96.23,
+     "map": 83.84,
+     "spo2": 95.68,
+     "temp": 37.25,
+     "rr": 16.87,
+     "lactate": 1.93
+    },
+    {
+     "hr": 100.99,
+     "map": 82.75,
+     "spo2": 96.75,
+     "temp": 37.29,
+     "rr": 17.77,
+     "lactate": 1.49
+    },
+    {
+     "hr": 102.42,
+     "map": 82.86,
+     "spo2": 95.88,
+     "temp": 37.31,
+     "rr": 18.36,
+     "lactate": 1.47
+    },
+    {
+     "hr": 99.11,
+     "map": 79.58,
+     "spo2": 95.4,
+     "temp": 37.1,
+     "rr": 17.5,
+     "lactate": 1.72
+    },
+    {
+     "hr": 98.5,
+     "map": 78.62,
+     "spo2": 96.58,
+     "temp": 37.3,
+     "rr": 20.56,
+     "lactate": 1.82
+    }
+   ],
+   "symptoms": [],
+   "conditions": [
+    "hypertension",
+    "obesity"
+   ],
+   "low_bp": false,
+   "status": "waiting",
+   "source": {
+    "dataset": "synthea",
+    "patient": "6c621259-1e74-61d4-c868-fc87f9d67dd3",
+    "row": 38945,
+    "label": "Medium",
+    "timeseries": {
+     "dataset": "timeseries",
+     "patient": "P0046",
+     "label": "Medium"
+    }
+   },
+   "ml_features": {
+    "INCOME": 126188.0,
+    "prior_urgent_visits": 1.0,
+    "prior_visits": 8.0,
+    "prior_conditions": 10.0,
+    "prior_medications": 2.0,
+    "prior_procedures": 0.0,
+    "prior_immunizations": 0.0,
+    "prior_allergies": 0.0,
+    "prior_careplans": 2.0,
+    "prior_imaging_studies": 0.0,
+    "prior_devices": 3.0,
+    "rf_hypertension": 1.0,
+    "rf_diabetes": 0.0,
+    "rf_heart_disease": 0.0,
+    "rf_copd": 0.0,
+    "rf_obesity": 1.0,
+    "rf_smoker": 0.0,
+    "rf_stroke": 0.0,
+    "rf_ckd": 0.0,
+    "rf_cancer": 0.0,
+    "rf_asthma": 0.0,
+    "obs_Body_Height": 168.4,
+    "obs_Body_Weight": 81.8,
+    "obs_Body_mass_index_(BMI)_[Ratio]": 29.1,
+    "obs_Calcium_[Mass_volume]_in_Blood": 9.4,
+    "obs_Carbon_dioxide__total_[Moles_volume]_in_Blood": 23.9,
+    "obs_Chloride_[Moles_volume]_in_Blood": 105.9,
+    "obs_Cholesterol_[Mass_volume]_in_Serum_or_Plasma": 178.4,
+    "obs_Cholesterol_in_HDL_[Mass_volume]_in_Serum_or_Plasma": 53.6,
+    "obs_Cholesterol_in_LDL_[Mass_volume]_in_Serum_or_Plasma_by_Direct_assay": 108.0,
+    "obs_Creatinine_[Mass_volume]_in_Blood": 1.3,
+    "obs_DALY": 0.3,
+    "obs_Diastolic_Blood_Pressure": 80.0,
+    "obs_Generalized_anxiety_disorder_7_item_(GAD-7)_total_score_[Reported.PHQ]": 2.0,
+    "obs_Glomerular_filtration_rate_[Volume_Rate_Area]_in_Serum_or_Plasma_by_Creatinine-based_formula_(MDRD)_1.73_sq_M": 34.8,
+    "obs_Glucose_[Mass_volume]_in_Blood": 83.1,
+    "obs_Heart_rate": 79.0,
+    "obs_Hemoglobin_A1c_Hemoglobin.total_in_Blood": 6.0,
+    "obs_How_many_people_are_living_or_staying_at_this_address_[#]": 5.0,
+    "obs_Pain_severity_-_0-10_verbal_numeric_rating_[Score]_-_Reported": 2.0,
+    "obs_Patient_Health_Questionnaire_2_item_(PHQ-2)_total_score_[Reported]": 1.0,
+    "obs_Potassium_[Moles_volume]_in_Blood": 4.4,
+    "obs_QALY": 43.7,
+    "obs_QOLS": 1.0,
+    "obs_Respiratory_rate": 14.0,
+    "obs_Sodium_[Moles_volume]_in_Blood": 139.8,
+    "obs_Systolic_Blood_Pressure": 121.0,
+    "obs_Triglyceride_[Mass_volume]_in_Serum_or_Plasma": 125.6,
+    "obs_Urea_nitrogen_[Mass_volume]_in_Blood": 12.9,
+    "age_years": 45.0,
+    "age_months": 10.0,
+    "gender_m": 0.0,
+    "gender_f": 1.0,
+    "race": 2.0,
+    "is_hispanic": 0.0
+   }
+  },
+  {
+   "pid": "P8",
+   "age": 47.4,
+   "sex": "f",
+   "vitals": {
+    "hr": 85.82,
+    "rr": 13.95,
+    "map": 89.9,
+    "spo2": 96.5,
+    "temp": 37.04,
+    "lactate": 1.3
+   },
+   "history": [
+    {
+     "hr": 86.49,
+     "map": 88.91,
+     "spo2": 98.17,
+     "temp": 36.71,
+     "rr": 15.76,
+     "lactate": 1.54
+    },
+    {
+     "hr": 78.32,
+     "map": 87.33,
+     "spo2": 99.81,
+     "temp": 36.7,
+     "rr": 16.74,
+     "lactate": 1.27
+    },
+    {
+     "hr": 89.16,
+     "map": 89.25,
+     "spo2": 98.58,
+     "temp": 37.03,
+     "rr": 14.71,
+     "lactate": 1.75
+    },
+    {
+     "hr": 85.7,
+     "map": 93.44,
+     "spo2": 97.15,
+     "temp": 36.98,
+     "rr": 15.43,
+     "lactate": 1.24
+    },
+    {
+     "hr": 87.38,
+     "map": 86.29,
+     "spo2": 98.02,
+     "temp": 37.03,
+     "rr": 15.91,
+     "lactate": 1.36
+    },
+    {
+     "hr": 89.82,
+     "map": 89.74,
+     "spo2": 98.97,
+     "temp": 36.9,
+     "rr": 17.53,
+     "lactate": 1.68
+    },
+    {
+     "hr": 86.22,
+     "map": 85.86,
+     "spo2": 98.06,
+     "temp": 37.1,
+     "rr": 17.72,
+     "lactate": 1.15
+    },
+    {
+     "hr": 86.85,
+     "map": 87.33,
+     "spo2": 98.62,
+     "temp": 36.78,
+     "rr": 15.61,
+     "lactate": 1.6
+    },
+    {
+     "hr": 85.83,
+     "map": 91.76,
+     "spo2": 98.86,
+     "temp": 37.09,
+     "rr": 14.84,
+     "lactate": 0.91
+    },
+    {
+     "hr": 85.82,
+     "map": 89.9,
+     "spo2": 96.5,
+     "temp": 37.04,
+     "rr": 13.95,
+     "lactate": 1.3
+    }
+   ],
+   "symptoms": [],
+   "conditions": [
+    "copd",
+    "obesity"
+   ],
+   "low_bp": false,
+   "status": "waiting",
+   "source": {
+    "dataset": "synthea",
+    "patient": "54c0cb15-7440-c616-4495-b6a008621220",
+    "row": 15354,
+    "label": "Low",
+    "timeseries": {
+     "dataset": "timeseries",
+     "patient": "P1208",
+     "label": "Low"
+    }
+   },
+   "ml_features": {
+    "INCOME": 65034.0,
+    "prior_urgent_visits": 2.0,
+    "prior_visits": 14.0,
+    "prior_conditions": 11.0,
+    "prior_medications": 5.0,
+    "prior_procedures": 6.0,
+    "prior_immunizations": 0.0,
+    "prior_allergies": 7.0,
+    "prior_careplans": 3.0,
+    "prior_imaging_studies": 0.0,
+    "prior_devices": 0.0,
+    "rf_hypertension": 0.0,
+    "rf_diabetes": 0.0,
+    "rf_heart_disease": 0.0,
+    "rf_copd": 1.0,
+    "rf_obesity": 1.0,
+    "rf_smoker": 0.0,
+    "rf_stroke": 0.0,
+    "rf_ckd": 0.0,
+    "rf_cancer": 0.0,
+    "rf_asthma": 0.0,
+    "obs_Body_Height": 162.7,
+    "obs_Body_Weight": 82.6,
+    "obs_Body_mass_index_(BMI)_[Ratio]": 31.2,
+    "obs_Calcium_[Mass_volume]_in_Blood": 9.4,
+    "obs_Carbon_dioxide__total_[Moles_volume]_in_Blood": 24.5,
+    "obs_Chloride_[Moles_volume]_in_Blood": 106.0,
+    "obs_Cholesterol_[Mass_volume]_in_Serum_or_Plasma": 176.4,
+    "obs_Cholesterol_in_HDL_[Mass_volume]_in_Serum_or_Plasma": 53.4,
+    "obs_Cholesterol_in_LDL_[Mass_volume]_in_Serum_or_Plasma_by_Direct_assay": 101.8,
+    "obs_Creatinine_[Mass_volume]_in_Blood": 2.6,
+    "obs_DALY": 2.5,
+    "obs_Diastolic_Blood_Pressure": 63.0,
+    "obs_Generalized_anxiety_disorder_7_item_(GAD-7)_total_score_[Reported.PHQ]": 1.0,
+    "obs_Glomerular_filtration_rate_[Volume_Rate_Area]_in_Serum_or_Plasma_by_Creatinine-based_formula_(MDRD)_1.73_sq_M": 27.6,
+    "obs_Glucose_[Mass_volume]_in_Blood": 84.0,
+    "obs_Heart_rate": 76.0,
+    "obs_Hemoglobin_A1c_Hemoglobin.total_in_Blood": 5.2,
+    "obs_How_many_people_are_living_or_staying_at_this_address_[#]": 2.0,
+    "obs_Pain_severity_-_0-10_verbal_numeric_rating_[Score]_-_Reported": 3.0,
+    "obs_Patient_Health_Questionnaire_2_item_(PHQ-2)_total_score_[Reported]": 1.0,
+    "obs_Potassium_[Moles_volume]_in_Blood": 4.5,
+    "obs_QALY": 50.7,
+    "obs_QOLS": 0.7,
+    "obs_Respiratory_rate": 14.0,
+    "obs_Sodium_[Moles_volume]_in_Blood": 140.1,
+    "obs_Systolic_Blood_Pressure": 114.0,
+    "obs_Triglyceride_[Mass_volume]_in_Serum_or_Plasma": 106.0,
+    "obs_Urea_nitrogen_[Mass_volume]_in_Blood": 13.5,
+    "age_years": 47.0,
+    "age_months": 4.0,
+    "gender_m": 0.0,
+    "gender_f": 1.0,
+    "race": 0.0,
+    "is_hispanic": 0.0
+   }
+  }
+ ],
+ "resources": {
+  "doctors": [
+   {
+    "id": "D1",
+    "type": "general_surgery",
+    "available": true
+   },
+   {
+    "id": "D2",
+    "type": "general_surgery",
+    "available": true
+   },
+   {
+    "id": "D3",
+    "type": "anesthesiology",
+    "available": true
+   },
+   {
+    "id": "D4",
+    "type": "anesthesiology",
+    "available": true
+   },
+   {
+    "id": "D5",
+    "type": "general",
+    "available": true
+   },
+   {
+    "id": "D6",
+    "type": "general",
+    "available": true
+   },
+   {
+    "id": "D7",
+    "type": "cardiology",
+    "available": true
+   },
+   {
+    "id": "D8",
+    "type": "pulmonology",
+    "available": true
+   },
+   {
+    "id": "D9",
+    "type": "neurology",
+    "available": true
+   }
+  ],
+  "nurses": [
+   {
+    "id": "N1",
+    "type": null,
+    "available": true
+   },
+   {
+    "id": "N2",
+    "type": null,
+    "available": true
+   },
+   {
+    "id": "N3",
+    "type": null,
+    "available": true
+   },
+   {
+    "id": "N4",
+    "type": null,
+    "available": true
+   },
+   {
+    "id": "N5",
+    "type": null,
+    "available": true
+   },
+   {
+    "id": "N6",
+    "type": null,
+    "available": true
+   }
+  ],
+  "beds": [
+   {
+    "id": "ICU1",
+    "type": "icu",
+    "available": true
+   },
+   {
+    "id": "ICU2",
+    "type": "icu",
+    "available": true
+   },
+   {
+    "id": "ICU3",
+    "type": "icu",
+    "available": true
+   },
+   {
+    "id": "ICU4",
+    "type": "icu",
+    "available": true
+   },
+   {
+    "id": "EB1",
+    "type": "emergency",
+    "available": true
+   },
+   {
+    "id": "EB2",
+    "type": "emergency",
+    "available": true
+   },
+   {
+    "id": "EB3",
+    "type": "emergency",
+    "available": true
+   },
+   {
+    "id": "EB4",
+    "type": "emergency",
+    "available": true
+   },
+   {
+    "id": "EB5",
+    "type": "emergency",
+    "available": true
+   },
+   {
+    "id": "EB6",
+    "type": "emergency",
+    "available": true
+   },
+   {
+    "id": "EX1",
+    "type": "exam_room",
+    "available": true
+   },
+   {
+    "id": "EX2",
+    "type": "exam_room",
+    "available": true
+   },
+   {
+    "id": "EX3",
+    "type": "exam_room",
+    "available": true
+   }
+  ],
+  "equipment": [
+   {
+    "id": "V1",
+    "type": "ventilator",
+    "available": true
+   },
+   {
+    "id": "V2",
+    "type": "ventilator",
+    "available": true
+   },
+   {
+    "id": "V3",
+    "type": "ventilator",
+    "available": true
+   },
+   {
+    "id": "M1",
+    "type": "patient_monitor",
+    "available": true
+   },
+   {
+    "id": "M2",
+    "type": "patient_monitor",
+    "available": true
+   },
+   {
+    "id": "M3",
+    "type": "patient_monitor",
+    "available": true
+   },
+   {
+    "id": "M4",
+    "type": "patient_monitor",
+    "available": true
+   },
+   {
+    "id": "M5",
+    "type": "patient_monitor",
+    "available": true
+   },
+   {
+    "id": "M6",
+    "type": "patient_monitor",
+    "available": true
+   },
+   {
+    "id": "M7",
+    "type": "patient_monitor",
+    "available": true
+   },
+   {
+    "id": "M8",
+    "type": "patient_monitor",
+    "available": true
+   },
+   {
+    "id": "IP1",
+    "type": "infusion_pump",
+    "available": true
+   },
+   {
+    "id": "IP2",
+    "type": "infusion_pump",
+    "available": true
+   },
+   {
+    "id": "IP3",
+    "type": "infusion_pump",
+    "available": true
+   },
+   {
+    "id": "IP4",
+    "type": "infusion_pump",
+    "available": true
+   },
+   {
+    "id": "IP5",
+    "type": "infusion_pump",
+    "available": true
+   },
+   {
+    "id": "IP6",
+    "type": "infusion_pump",
+    "available": true
+   },
+   {
+    "id": "DF1",
+    "type": "defibrillator",
+    "available": true
+   },
+   {
+    "id": "DF2",
+    "type": "defibrillator",
+    "available": true
+   },
+   {
+    "id": "DF3",
+    "type": "defibrillator",
+    "available": true
+   },
+   {
+    "id": "CT1",
+    "type": "ct_scanner",
+    "available": true
+   },
+   {
+    "id": "CT2",
+    "type": "ct_scanner",
+    "available": true
+   },
+   {
+    "id": "CT3",
+    "type": "ct_scanner",
+    "available": true
+   },
+   {
+    "id": "XR1",
+    "type": "portable_xray",
+    "available": true
+   },
+   {
+    "id": "XR2",
+    "type": "portable_xray",
+    "available": true
+   },
+   {
+    "id": "US1",
+    "type": "ultrasound",
+    "available": true
+   },
+   {
+    "id": "US2",
+    "type": "ultrasound",
+    "available": true
+   },
+   {
+    "id": "US3",
+    "type": "ultrasound",
+    "available": true
+   }
+  ]
+ },
+ "assignments": [],
+ "predictions": {},
+ "events": [
+  {
+   "description": "Ambulance 1 arrives: P9, 50, low oxygen, low blood pressure, racing heart",
+   "type": "new_patient",
+   "patient": {
+    "pid": "P9",
+    "age": 50.4,
+    "sex": "m",
+    "vitals": {
+     "hr": 133.97,
+     "rr": 31.24,
+     "map": 47.5,
+     "spo2": 89.34,
+     "temp": 38.68,
+     "lactate": 6.38
+    },
+    "history": [
+     {
+      "hr": 127.58,
+      "map": 55.14,
+      "spo2": 90.99,
+      "temp": 38.57,
+      "rr": 29.11,
+      "lactate": 5.43
+     },
+     {
+      "hr": 127.72,
+      "map": 57.95,
+      "spo2": 91.14,
+      "temp": 38.38,
+      "rr": 28.95,
+      "lactate": 5.17
+     },
+     {
+      "hr": 131.49,
+      "map": 59.4,
+      "spo2": 89.94,
+      "temp": 38.55,
+      "rr": 28.93,
+      "lactate": 5.34
+     },
+     {
+      "hr": 129.77,
+      "map": 53.85,
+      "spo2": 89.4,
+      "temp": 38.72,
+      "rr": 29.47,
+      "lactate": 5.1
+     },
+     {
+      "hr": 132.35,
+      "map": 45.44,
+      "spo2": 88.83,
+      "temp": 38.52,
+      "rr": 32.29,
+      "lactate": 5.31
+     },
+     {
+      "hr": 130.8,
+      "map": 52.08,
+      "spo2": 88.48,
+      "temp": 38.64,
+      "rr": 31.65,
+      "lactate": 5.37
+     },
+     {
+      "hr": 132.28,
+      "map": 48.9,
+      "spo2": 87.87,
+      "temp": 38.73,
+      "rr": 32.53,
+      "lactate": 5.06
+     },
+     {
+      "hr": 135.72,
+      "map": 51.98,
+      "spo2": 89.57,
+      "temp": 38.8,
+      "rr": 33.56,
+      "lactate": 6.2
+     },
+     {
+      "hr": 133.5,
+      "map": 46.29,
+      "spo2": 87.28,
+      "temp": 39.07,
+      "rr": 35.54,
+      "lactate": 5.37
+     },
+     {
+      "hr": 133.97,
+      "map": 47.5,
+      "spo2": 89.34,
+      "temp": 38.68,
+      "rr": 31.24,
+      "lactate": 6.38
+     }
+    ],
+    "symptoms": [],
+    "conditions": [
+     "diabetes",
+     "obesity",
+     "cancer"
+    ],
+    "low_bp": false,
+    "status": "waiting",
+    "source": {
+     "dataset": "synthea",
+     "patient": "a707fbd9-ee87-e711-cf90-60bef49732b2",
+     "row": 71626,
+     "label": "Critical",
+     "timeseries": {
+      "dataset": "timeseries",
+      "patient": "P0077",
+      "label": "Critical"
+     }
+    },
+    "ml_features": {
+     "INCOME": 190732.0,
+     "prior_urgent_visits": 22.0,
+     "prior_visits": 37.0,
+     "prior_conditions": 18.0,
+     "prior_medications": 241.0,
+     "prior_procedures": 288.0,
+     "prior_immunizations": 3.0,
+     "prior_allergies": 0.0,
+     "prior_careplans": 3.0,
+     "prior_imaging_studies": 8865.0,
+     "prior_devices": 2.0,
+     "rf_hypertension": 0.0,
+     "rf_diabetes": 1.0,
+     "rf_heart_disease": 0.0,
+     "rf_copd": 0.0,
+     "rf_obesity": 1.0,
+     "rf_smoker": 0.0,
+     "rf_stroke": 0.0,
+     "rf_ckd": 0.0,
+     "rf_cancer": 1.0,
+     "rf_asthma": 0.0,
+     "obs_Body_Height": 184.2,
+     "obs_Body_Weight": 98.0,
+     "obs_Body_mass_index_(BMI)_[Ratio]": 28.9,
+     "obs_Calcium_[Mass_volume]_in_Blood": 9.7,
+     "obs_Carbon_dioxide__total_[Moles_volume]_in_Blood": 21.8,
+     "obs_Chloride_[Moles_volume]_in_Blood": 110.5,
+     "obs_Cholesterol_[Mass_volume]_in_Serum_or_Plasma": 166.5,
+     "obs_Cholesterol_in_HDL_[Mass_volume]_in_Serum_or_Plasma": 61.9,
+     "obs_Cholesterol_in_LDL_[Mass_volume]_in_Serum_or_Plasma_by_Direct_assay": 76.5,
+     "obs_Creatinine_[Mass_volume]_in_Blood": 3.4,
+     "obs_DALY": 4.3,
+     "obs_Diastolic_Blood_Pressure": 83.0,
+     "obs_Generalized_anxiety_disorder_7_item_(GAD-7)_total_score_[Reported.PHQ]": 4.0,
+     "obs_Glomerular_filtration_rate_[Volume_Rate_Area]_in_Serum_or_Plasma_by_Creatinine-based_formula_(MDRD)_1.73_sq_M": 15.2,
+     "obs_Glucose_[Mass_volume]_in_Blood": 93.6,
+     "obs_Heart_rate": 92.0,
+     "obs_Hemoglobin_A1c_Hemoglobin.total_in_Blood": 6.4,
+     "obs_How_many_people_are_living_or_staying_at_this_address_[#]": 3.0,
+     "obs_Pain_severity_-_0-10_verbal_numeric_rating_[Score]_-_Reported": 9.0,
+     "obs_Patient_Health_Questionnaire_2_item_(PHQ-2)_total_score_[Reported]": 1.0,
+     "obs_Potassium_[Moles_volume]_in_Blood": 4.1,
+     "obs_QALY": 44.7,
+     "obs_QOLS": 0.5,
+     "obs_Respiratory_rate": 14.0,
+     "obs_Sodium_[Moles_volume]_in_Blood": 140.7,
+     "obs_Systolic_Blood_Pressure": 120.0,
+     "obs_Triglyceride_[Mass_volume]_in_Serum_or_Plasma": 140.6,
+     "obs_Urea_nitrogen_[Mass_volume]_in_Blood": 16.5,
+     "age_years": 50.0,
+     "age_months": 4.0,
+     "gender_m": 1.0,
+     "gender_f": 0.0,
+     "race": 0.0,
+     "is_hispanic": 0.0
+    }
+   }
+  },
+  {
+   "description": "V1 breaks down (a ventilator out of service)",
+   "type": "resource_unavailable",
+   "id": "V1"
+  },
+  {
+   "description": "Ambulance 2 arrives: P10, 48, low oxygen, racing heart, very high lactate",
+   "type": "new_patient",
+   "patient": {
+    "pid": "P10",
+    "age": 48.1,
+    "sex": "m",
+    "vitals": {
+     "hr": 126.25,
+     "rr": 29.86,
+     "map": 67.49,
+     "spo2": 89.62,
+     "temp": 37.88,
+     "lactate": 4.06
+    },
+    "history": [
+     {
+      "hr": 111.95,
+      "map": 72.82,
+      "spo2": 94.17,
+      "temp": 37.61,
+      "rr": 26.07,
+      "lactate": 2.64
+     },
+     {
+      "hr": 110.91,
+      "map": 69.4,
+      "spo2": 94.15,
+      "temp": 37.52,
+      "rr": 28.16,
+      "lactate": 3.09
+     },
+     {
+      "hr": 118.71,
+      "map": 72.77,
+      "spo2": 92.66,
+      "temp": 37.6,
+      "rr": 28.02,
+      "lactate": 2.32
+     },
+     {
+      "hr": 120.92,
+      "map": 69.21,
+      "spo2": 92.72,
+      "temp": 37.62,
+      "rr": 27.68,
+      "lactate": 2.66
+     },
+     {
+      "hr": 118.57,
+      "map": 71.68,
+      "spo2": 90.63,
+      "temp": 37.52,
+      "rr": 29.32,
+      "lactate": 3.36
+     },
+     {
+      "hr": 119.86,
+      "map": 67.32,
+      "spo2": 92.73,
+      "temp": 37.58,
+      "rr": 28.64,
+      "lactate": 2.98
+     },
+     {
+      "hr": 120.16,
+      "map": 65.01,
+      "spo2": 92.26,
+      "temp": 37.86,
+      "rr": 28.46,
+      "lactate": 3.85
+     },
+     {
+      "hr": 119.76,
+      "map": 67.33,
+      "spo2": 90.58,
+      "temp": 37.96,
+      "rr": 30.56,
+      "lactate": 4.0
+     },
+     {
+      "hr": 123.87,
+      "map": 58.66,
+      "spo2": 90.3,
+      "temp": 38.11,
+      "rr": 30.26,
+      "lactate": 3.19
+     },
+     {
+      "hr": 126.25,
+      "map": 67.49,
+      "spo2": 89.62,
+      "temp": 37.88,
+      "rr": 29.86,
+      "lactate": 4.06
+     }
+    ],
+    "symptoms": [],
+    "conditions": [
+     "diabetes"
+    ],
+    "low_bp": false,
+    "status": "waiting",
+    "source": {
+     "dataset": "synthea",
+     "patient": "6ee36f6a-10a1-9f7e-f844-2af7b6d79d3e",
+     "row": 3506,
+     "label": "High",
+     "timeseries": {
+      "dataset": "timeseries",
+      "patient": "P0201",
+      "label": "High"
+     }
+    },
+    "ml_features": {
+     "INCOME": 50265.0,
+     "prior_urgent_visits": 2.0,
+     "prior_visits": 12.0,
+     "prior_conditions": 13.0,
+     "prior_medications": 1.0,
+     "prior_procedures": 20.0,
+     "prior_immunizations": 2.0,
+     "prior_allergies": 0.0,
+     "prior_careplans": 3.0,
+     "prior_imaging_studies": 0.0,
+     "prior_devices": 6.0,
+     "rf_hypertension": 0.0,
+     "rf_diabetes": 1.0,
+     "rf_heart_disease": 0.0,
+     "rf_copd": 0.0,
+     "rf_obesity": 0.0,
+     "rf_smoker": 0.0,
+     "rf_stroke": 0.0,
+     "rf_ckd": 0.0,
+     "rf_cancer": 0.0,
+     "rf_asthma": 0.0,
+     "obs_Body_Height": 173.7,
+     "obs_Body_Weight": 74.8,
+     "obs_Body_mass_index_(BMI)_[Ratio]": 24.8,
+     "obs_Calcium_[Mass_volume]_in_Blood": 9.7,
+     "obs_Carbon_dioxide__total_[Moles_volume]_in_Blood": 23.0,
+     "obs_Chloride_[Moles_volume]_in_Blood": 108.0,
+     "obs_Cholesterol_[Mass_volume]_in_Serum_or_Plasma": 171.6,
+     "obs_Cholesterol_in_HDL_[Mass_volume]_in_Serum_or_Plasma": 58.1,
+     "obs_Cholesterol_in_LDL_[Mass_volume]_in_Serum_or_Plasma_by_Direct_assay": 86.7,
+     "obs_Creatinine_[Mass_volume]_in_Blood": 1.0,
+     "obs_DALY": 2.5,
+     "obs_Diastolic_Blood_Pressure": 70.0,
+     "obs_Generalized_anxiety_disorder_7_item_(GAD-7)_total_score_[Reported.PHQ]": 0.0,
+     "obs_Glomerular_filtration_rate_[Volume_Rate_Area]_in_Serum_or_Plasma_by_Creatinine-based_formula_(MDRD)_1.73_sq_M": 27.6,
+     "obs_Glucose_[Mass_volume]_in_Blood": 69.7,
+     "obs_Heart_rate": 91.0,
+     "obs_Hemoglobin_A1c_Hemoglobin.total_in_Blood": 6.4,
+     "obs_How_many_people_are_living_or_staying_at_this_address_[#]": 8.0,
+     "obs_Pain_severity_-_0-10_verbal_numeric_rating_[Score]_-_Reported": 1.0,
+     "obs_Patient_Health_Questionnaire_2_item_(PHQ-2)_total_score_[Reported]": 1.0,
+     "obs_Potassium_[Moles_volume]_in_Blood": 4.9,
+     "obs_QALY": 50.7,
+     "obs_QOLS": 0.7,
+     "obs_Respiratory_rate": 15.0,
+     "obs_Sodium_[Moles_volume]_in_Blood": 138.2,
+     "obs_Systolic_Blood_Pressure": 101.0,
+     "obs_Triglyceride_[Mass_volume]_in_Serum_or_Plasma": 133.6,
+     "obs_Urea_nitrogen_[Mass_volume]_in_Blood": 13.9,
+     "age_years": 48.0,
+     "age_months": 1.0,
+     "gender_m": 1.0,
+     "gender_f": 0.0,
+     "race": 0.0,
+     "is_hispanic": 0.0
+    }
+   }
+  },
+  {
+   "description": "P8 is well enough to go home",
+   "type": "discharge",
+   "pid": "P8"
+  },
+  {
+   "description": "Ambulance 3 arrives: P11, 49, low oxygen, low blood pressure, racing heart",
+   "type": "new_patient",
+   "patient": {
+    "pid": "P11",
+    "age": 49.3,
+    "sex": "f",
+    "vitals": {
+     "hr": 131.43,
+     "rr": 28.26,
+     "map": 57.39,
+     "spo2": 87.3,
+     "temp": 38.37,
+     "lactate": 3.37
+    },
+    "history": [
+     {
+      "hr": 126.08,
+      "map": 53.9,
+      "spo2": 88.68,
+      "temp": 38.26,
+      "rr": 31.09,
+      "lactate": 3.28
+     },
+     {
+      "hr": 131.5,
+      "map": 53.27,
+      "spo2": 87.32,
+      "temp": 38.36,
+      "rr": 28.58,
+      "lactate": 3.5
+     },
+     {
+      "hr": 132.44,
+      "map": 61.45,
+      "spo2": 88.62,
+      "temp": 38.43,
+      "rr": 28.97,
+      "lactate": 3.04
+     },
+     {
+      "hr": 132.63,
+      "map": 53.74,
+      "spo2": 88.04,
+      "temp": 38.34,
+      "rr": 26.01,
+      "lactate": 3.42
+     },
+     {
+      "hr": 130.32,
+      "map": 56.68,
+      "spo2": 88.94,
+      "temp": 38.45,
+      "rr": 29.26,
+      "lactate": 3.67
+     },
+     {
+      "hr": 129.31,
+      "map": 54.71,
+      "spo2": 89.17,
+      "temp": 38.44,
+      "rr": 32.12,
+      "lactate": 3.83
+     },
+     {
+      "hr": 127.79,
+      "map": 53.71,
+      "spo2": 87.52,
+      "temp": 38.36,
+      "rr": 29.92,
+      "lactate": 3.22
+     },
+     {
+      "hr": 129.06,
+      "map": 52.55,
+      "spo2": 87.58,
+      "temp": 38.59,
+      "rr": 28.7,
+      "lactate": 3.21
+     },
+     {
+      "hr": 132.46,
+      "map": 55.21,
+      "spo2": 89.16,
+      "temp": 38.31,
+      "rr": 29.87,
+      "lactate": 3.55
+     },
+     {
+      "hr": 131.43,
+      "map": 57.39,
+      "spo2": 87.3,
+      "temp": 38.37,
+      "rr": 28.26,
+      "lactate": 3.37
+     }
+    ],
+    "symptoms": [],
+    "conditions": [
+     "obesity",
+     "cancer"
+    ],
+    "low_bp": false,
+    "status": "waiting",
+    "source": {
+     "dataset": "synthea",
+     "patient": "9dd2eef0-a54f-372a-d58d-d23b5e229dcf",
+     "row": 18511,
+     "label": "Critical",
+     "timeseries": {
+      "dataset": "timeseries",
+      "patient": "P1080",
+      "label": "Critical"
+     }
+    },
+    "ml_features": {
+     "INCOME": 132700.0,
+     "prior_urgent_visits": 22.0,
+     "prior_visits": 44.0,
+     "prior_conditions": 19.0,
+     "prior_medications": 226.0,
+     "prior_procedures": 271.0,
+     "prior_immunizations": 2.0,
+     "prior_allergies": 0.0,
+     "prior_careplans": 2.0,
+     "prior_imaging_studies": 4648.0,
+     "prior_devices": 0.0,
+     "rf_hypertension": 0.0,
+     "rf_diabetes": 0.0,
+     "rf_heart_disease": 0.0,
+     "rf_copd": 0.0,
+     "rf_obesity": 1.0,
+     "rf_smoker": 0.0,
+     "rf_stroke": 0.0,
+     "rf_ckd": 0.0,
+     "rf_cancer": 1.0,
+     "rf_asthma": 0.0,
+     "obs_Body_Height": 171.3,
+     "obs_Body_Weight": 83.8,
+     "obs_Body_mass_index_(BMI)_[Ratio]": 28.6,
+     "obs_Calcium_[Mass_volume]_in_Blood": 9.2,
+     "obs_Carbon_dioxide__total_[Moles_volume]_in_Blood": 24.6,
+     "obs_Chloride_[Moles_volume]_in_Blood": 103.0,
+     "obs_Cholesterol_[Mass_volume]_in_Serum_or_Plasma": 184.3,
+     "obs_Cholesterol_in_HDL_[Mass_volume]_in_Serum_or_Plasma": 53.0,
+     "obs_Cholesterol_in_LDL_[Mass_volume]_in_Serum_or_Plasma_by_Direct_assay": 109.2,
+     "obs_Creatinine_[Mass_volume]_in_Blood": 3.0,
+     "obs_DALY": 2.5,
+     "obs_Diastolic_Blood_Pressure": 84.0,
+     "obs_Generalized_anxiety_disorder_7_item_(GAD-7)_total_score_[Reported.PHQ]": 1.0,
+     "obs_Glomerular_filtration_rate_[Volume_Rate_Area]_in_Serum_or_Plasma_by_Creatinine-based_formula_(MDRD)_1.73_sq_M": 14.9,
+     "obs_Glucose_[Mass_volume]_in_Blood": 71.0,
+     "obs_Heart_rate": 64.0,
+     "obs_Hemoglobin_A1c_Hemoglobin.total_in_Blood": 5.2,
+     "obs_How_many_people_are_living_or_staying_at_this_address_[#]": 4.0,
+     "obs_Pain_severity_-_0-10_verbal_numeric_rating_[Score]_-_Reported": 7.0,
+     "obs_Patient_Health_Questionnaire_2_item_(PHQ-2)_total_score_[Reported]": 1.0,
+     "obs_Potassium_[Moles_volume]_in_Blood": 4.0,
+     "obs_QALY": 50.7,
+     "obs_QOLS": 0.7,
+     "obs_Respiratory_rate": 13.0,
+     "obs_Sodium_[Moles_volume]_in_Blood": 138.3,
+     "obs_Systolic_Blood_Pressure": 89.0,
+     "obs_Triglyceride_[Mass_volume]_in_Serum_or_Plasma": 133.6,
+     "obs_Urea_nitrogen_[Mass_volume]_in_Blood": 19.3,
+     "age_years": 49.0,
+     "age_months": 3.0,
+     "gender_m": 0.0,
+     "gender_f": 1.0,
+     "race": 0.0,
+     "is_hispanic": 0.0
+    }
+   }
+  }
+ ],
+ "surge_day": false,
+ "diversion": true,
+ "notes": [
+  "Medium hospital built from the HLT-010 dataset: FAC0001, 2023-01-03, night shift.",
+  "FAC0001 2023-01-03: 8 free ICU beds, 51 free beds (kept 4 ICU, 6 emergency); 3 exam rooms assumed",
+  "D7: on-call cardiology added (not in the dataset)",
+  "D8: on-call pulmonology added (not in the dataset)",
+  "D9: on-call neurology added (not in the dataset)",
+  "Patients pair a Synthea encounter (ML input) with an hourly vitals series of the same risk label (DL input).",
+  "A short-staffed night: the second ambulance patient waits until a discharge frees a doctor, and the third finds every doctor busy, so the agent escalates.",
+  "The events are scripted on top of the data. Rebuild with: poetry run python src/make_hospital_scenarios.py"
+ ],
+ "hospital": "medium"
+}

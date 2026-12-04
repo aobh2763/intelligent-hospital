@@ -4,24 +4,53 @@
 // and characters walk (through the corridor) when their position changes.
 
 const NS = 'http://www.w3.org/2000/svg';
-export const W = 1240, H = 880;
-const CORRIDOR_Y = 446;
 
 export const RISK = { Critical: '#d93b3b', High: '#ef7d2b', Medium: '#e2a90f', Low: '#3ba56a' };
 const NO_RISK = '#9aa8b3';
 
-// Rooms: x, y, w, h, floor colour, label
-const ROOMS = {
-  bay:      { x: 0,   y: 0,   w: 150, h: H,   floor: 'url(#asphalt)', label: 'Ambulance bay' },
-  er:       { x: 168, y: 18,  w: 540, h: 400, floor: '#ffeedd', label: 'Emergency ward' },
-  icu:      { x: 726, y: 18,  w: 496, h: 400, floor: '#fde4e1', label: 'Intensive care' },
-  waiting:  { x: 168, y: 474, w: 430, h: 388, floor: 'url(#wood)', label: 'Waiting room' },
-  exam:     { x: 616, y: 474, w: 250, h: 388, floor: '#ece6f8', label: 'Exam rooms' },
-  staff:    { x: 884, y: 474, w: 338, h: 210, floor: '#dff3e6', label: 'Staff room' },
-  storage:  { x: 884, y: 702, w: 338, h: 160, floor: '#e5e9f0', label: 'Equipment store' },
+// Three floor plans. A scenario names its hospital ("small", "medium" or "big");
+// what is inside the rooms (beds, staff, equipment, patients) always comes from the data.
+// Rooms: x, y, w, h. Above the corridor: wards and imaging; below: waiting, exams, staff, store.
+const FLOORS = {
+  er: '#ffeedd', icu: '#fde4e1', imaging: '#e3eef8', waiting: 'url(#wood)', exam: '#ece6f8', staff: '#dff3e6', storage: '#e5e9f0',
 };
+const LABELS = {
+  bay: 'Ambulance bay', er: 'Emergency ward', icu: 'Intensive care', imaging: 'Imaging', waiting: 'Waiting room',
+  exam: 'Exam rooms', staff: 'Staff room', storage: 'Equipment store',
+};
+const LAYOUTS = {
+  small: {
+    W: 1240, H: 880, corridorY: 446, cols: { er: 3, icu: 3, exam: 1 },
+    rooms: {
+      er: { x: 168, y: 18, w: 540, h: 400 }, icu: { x: 726, y: 18, w: 496, h: 400 },
+      waiting: { x: 168, y: 474, w: 430, h: 388 }, exam: { x: 616, y: 474, w: 250, h: 388 },
+      staff: { x: 884, y: 474, w: 338, h: 210 }, storage: { x: 884, y: 702, w: 338, h: 160 },
+    },
+  },
+  medium: {
+    W: 1560, H: 1000, corridorY: 518, cols: { er: 3, icu: 2, exam: 3 },
+    rooms: {
+      er: { x: 168, y: 18, w: 600, h: 470 }, icu: { x: 786, y: 18, w: 440, h: 470 }, imaging: { x: 1244, y: 18, w: 298, h: 470 },
+      waiting: { x: 168, y: 548, w: 440, h: 434 }, exam: { x: 626, y: 548, w: 420, h: 434 },
+      staff: { x: 1064, y: 548, w: 478, h: 262 }, storage: { x: 1064, y: 828, w: 478, h: 154 },
+    },
+  },
+  big: {
+    W: 2040, H: 1240, corridorY: 648, cols: { er: 4, icu: 4, exam: 3 },
+    rooms: {
+      er: { x: 168, y: 18, w: 760, h: 600 }, icu: { x: 946, y: 18, w: 760, h: 600 }, imaging: { x: 1724, y: 18, w: 298, h: 600 },
+      waiting: { x: 168, y: 678, w: 560, h: 544 }, exam: { x: 746, y: 678, w: 620, h: 544 },
+      staff: { x: 1384, y: 678, w: 638, h: 330 }, storage: { x: 1384, y: 1026, w: 638, h: 196 },
+    },
+  },
+};
+for (const L of Object.values(LAYOUTS)) {
+  L.rooms = { bay: { x: 0, y: 0, w: 150, h: L.H }, ...L.rooms };
+  for (const [k, r] of Object.entries(L.rooms)) Object.assign(r, { floor: k === 'bay' ? 'url(#asphalt)' : FLOORS[k], label: LABELS[k] });
+  L.ambulance = { x: 75, y: L.corridorY + 194 };
+}
 const BED_ROOM = { icu: 'icu', emergency: 'er', exam_room: 'exam' };
-const AMBULANCE = { x: 75, y: 640 };
+const IMAGING_TYPES = new Set(['ct_scanner', 'portable_xray', 'ultrasound']);
 
 const el = (tag, attrs = {}, parent) => {
   const e = document.createElementNS(NS, tag);
@@ -39,14 +68,83 @@ export class HospitalMap {
     this.pos = new Map();          // token id -> {x, y, room}
     this.selected = null;
     this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     this.defs();
     this.gStatic = el('g', { class: 'static' }, svg);
     this.gBeds = el('g', { class: 'beds' }, svg);
     this.gLines = el('g', { class: 'plan-lines' }, svg);
     this.gTokens = el('g', { class: 'tokens' }, svg);
     this.gFx = el('g', { class: 'fx' }, svg);
+    this.setLayout('small');
+    this.enableZoom();
+  }
+
+  // Switch floor plan (on a scenario change): everything is redrawn and characters are placed without walking.
+  setLayout(size) {
+    const name = LAYOUTS[size] ? size : 'small';
+    if (this.size === name) return;
+    this.size = name;
+    this.L = LAYOUTS[name];
+    for (const g of [this.gStatic, this.gBeds, this.gLines, this.gTokens, this.gFx]) g.replaceChildren();
+    this.pos.clear();
+    this.svg.style.setProperty('--map-ratio', `${this.L.W} / ${this.L.H}`);
     this.drawStatic();
+    this.fit();
+  }
+
+  // ------------------------------------------------------------------ zoom and pan (the big hospital needs it)
+  fit() { this.view = { x: 0, y: 0, w: this.L.W, h: this.L.H }; this.applyView(); }
+
+  zoomBy(f, cx = this.view.x + this.view.w / 2, cy = this.view.y + this.view.h / 2) {
+    const w = Math.min(this.L.W, Math.max(this.L.W / 5, this.view.w * f));
+    const k = w / this.view.w;
+    this.view = { x: cx - (cx - this.view.x) * k, y: cy - (cy - this.view.y) * k, w, h: this.view.h * k };
+    this.applyView();
+  }
+
+  applyView() {
+    const v = this.view, L = this.L;
+    v.x = Math.min(Math.max(v.x, 0), Math.max(0, L.W - v.w));
+    v.y = Math.min(Math.max(v.y, 0), Math.max(0, L.H - v.h));
+    this.svg.setAttribute('viewBox', `${v.x} ${v.y} ${v.w} ${v.h}`);
+    this.svg.classList.toggle('zoomed', v.w < L.W - 1);
+    this.onViewChange?.(v.w < L.W - 1);
+  }
+
+  toSvg(e) {
+    const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());
+    return { x: pt.x, y: pt.y };
+  }
+
+  enableZoom() {
+    const svg = this.svg;
+    svg.addEventListener('wheel', e => {
+      // zoom with the wheel when the map fills the screen; on stacked layouts only with Ctrl, so the page still scrolls
+      if (!e.ctrlKey && window.innerWidth <= 1250) return;
+      e.preventDefault();
+      const p = this.toSvg(e);
+      this.zoomBy(e.deltaY > 0 ? 1.15 : 1 / 1.15, p.x, p.y);
+    }, { passive: false });
+    let drag = null;
+    svg.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || this.view.w >= this.L.W - 1) return;   // nothing to pan at full view
+      drag = { x: e.clientX, y: e.clientY, view: { ...this.view }, scale: svg.getScreenCTM().a, moved: false };
+    });
+    window.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+      drag.moved = true;
+      svg.classList.add('panning');
+      this.view = { ...drag.view, x: drag.view.x - dx / drag.scale, y: drag.view.y - dy / drag.scale };
+      this.applyView();
+    });
+    window.addEventListener('pointercancel', () => { drag = null; svg.classList.remove('panning'); });
+    window.addEventListener('pointerup', () => {
+      if (drag?.moved) { this.justPanned = true; setTimeout(() => (this.justPanned = false), 0); }
+      drag = null;
+      svg.classList.remove('panning');
+    });
+    svg.addEventListener('click', e => { if (this.justPanned) { e.stopPropagation(); e.preventDefault(); } }, true);
   }
 
   // ------------------------------------------------------------------ static scenery
@@ -69,14 +167,14 @@ export class HospitalMap {
   }
 
   drawStatic() {
-    const g = this.gStatic;
-    el('rect', { x: 0, y: 0, width: W, height: H, fill: 'url(#tiles)' }, g);   // corridors
-    for (const [key, r] of Object.entries(ROOMS)) {
+    const g = this.gStatic, L = this.L, R = L.rooms;
+    el('rect', { x: 0, y: 0, width: L.W, height: L.H, fill: 'url(#tiles)' }, g);   // corridors
+    for (const [key, r] of Object.entries(R)) {
       el('rect', { x: r.x, y: r.y, width: r.w, height: r.h, fill: r.floor, class: `room room-${key}` }, g);
       if (key !== 'bay') {
         el('rect', { x: r.x, y: r.y, width: r.w, height: r.h, fill: 'none', stroke: '#2e4a62', 'stroke-width': 6, rx: 3 }, g);
         // door gap towards the corridor
-        const doorY = r.y < CORRIDOR_Y ? r.y + r.h : r.y;
+        const doorY = r.y < L.corridorY ? r.y + r.h : r.y;
         el('rect', { x: r.x + r.w / 2 - 34, y: doorY - 4, width: 68, height: 8, fill: '#d6e9e4' }, g);
         const sign = el('g', { class: 'sign' }, g);
         const labelW = r.label.length * 8.6 + 26;
@@ -85,34 +183,43 @@ export class HospitalMap {
       }
     }
     // ambulance bay: road markings, entrance sign
-    const bay = ROOMS.bay;
-    el('rect', { x: bay.w - 10, y: 0, width: 10, height: H, fill: '#f4d03f' }, g);
+    const bay = R.bay;
+    el('rect', { x: bay.w - 10, y: 0, width: 10, height: L.H, fill: '#f4d03f' }, g);
     const sign = el('g', {}, g);
     el('rect', { x: 14, y: 14, width: 122, height: 44, rx: 6, fill: '#c62828' }, sign);
     text(sign, 75, 34, 'Emergency', { class: 'sign-text', 'text-anchor': 'middle' });
     text(sign, 75, 50, 'entrance', { class: 'sign-sub', 'text-anchor': 'middle' });
     // reception desk in the waiting room
-    const w = ROOMS.waiting;
-    el('rect', { x: w.x + 300, y: w.y + 60, width: 110, height: 40, rx: 8, fill: '#b98b58', stroke: '#8a6238', 'stroke-width': 2 }, g);
-    text(g, w.x + 355, w.y + 85, 'Triage desk', { class: 'furniture-text', 'text-anchor': 'middle' });
+    const w = R.waiting;
+    el('rect', { x: w.x + w.w - 130, y: w.y + 60, width: 110, height: 40, rx: 8, fill: '#b98b58', stroke: '#8a6238', 'stroke-width': 2 }, g);
+    text(g, w.x + w.w - 75, w.y + 85, 'Triage desk', { class: 'furniture-text', 'text-anchor': 'middle' });
     // plants for life
-    for (const [x, y] of [[w.x + 22, w.y + 360], [ROOMS.staff.x + 312, ROOMS.staff.y + 30], [ROOMS.er.x + 515, ROOMS.er.y + 30]]) {
+    for (const [x, y] of [[w.x + 22, w.y + w.h - 28], [R.staff.x + R.staff.w - 26, R.staff.y + 30], [R.er.x + R.er.w - 25, R.er.y + 30]]) {
       el('circle', { cx: x, cy: y, r: 13, fill: '#4f9d6a' }, g);
       el('circle', { cx: x - 5, cy: y - 4, r: 7, fill: '#6dbb84' }, g);
     }
     // staff room table and coffee
-    const s = ROOMS.staff;
-    el('ellipse', { cx: s.x + 180, cy: s.y + 130, rx: 62, ry: 32, fill: '#c9a477', stroke: '#9c7a4e', 'stroke-width': 2 }, g);
-    text(g, s.x + 180, s.y + 134, 'Coffee', { class: 'furniture-text', 'text-anchor': 'middle' });
+    const s = R.staff;
+    el('ellipse', { cx: s.x + s.w * 0.53, cy: s.y + s.h * 0.62, rx: 62, ry: 32, fill: '#c9a477', stroke: '#9c7a4e', 'stroke-width': 2 }, g);
+    text(g, s.x + s.w * 0.53, s.y + s.h * 0.62 + 4, 'Coffee', { class: 'furniture-text', 'text-anchor': 'middle' });
     // storage shelves
-    const st = ROOMS.storage;
-    for (let i = 0; i < 3; i++) el('rect', { x: st.x + 16, y: st.y + 76 + i * 40, width: st.w - 32, height: 6, rx: 3, fill: '#9aa7b6' }, g);
+    const st = R.storage;
+    for (let i = 0; i < Math.floor((st.h - 60) / 40); i++) el('rect', { x: st.x + 16, y: st.y + 76 + i * 40, width: st.w - 32, height: 6, rx: 3, fill: '#9aa7b6' }, g);
+    // imaging: a CT gantry and its table
+    if (R.imaging) {
+      const im = R.imaging, cx = im.x + im.w / 2, cy = im.y + 128;
+      el('rect', { x: cx - 16, y: cy - 6, width: 32, height: 92, rx: 6, fill: '#ffffff', stroke: '#9aa7b6', 'stroke-width': 2 }, g);
+      el('circle', { cx, cy, r: 52, fill: '#f4f7fa', stroke: '#6b7f92', 'stroke-width': 3 }, g);
+      el('circle', { cx, cy, r: 24, fill: '#e3eef8', stroke: '#6b7f92', 'stroke-width': 2 }, g);
+      text(g, cx, cy - 32, 'CT', { class: 'furniture-text', 'text-anchor': 'middle', fill: '#3b5166' });
+    }
     // ambulance
     this.ambulance = this.drawAmbulance(g);
   }
 
   drawAmbulance(parent) {
-    const a = el('g', { class: 'ambulance', style: `transform: translate(${AMBULANCE.x - 32}px, ${AMBULANCE.y + 60}px)` }, parent);
+    const A = this.L.ambulance;
+    const a = el('g', { class: 'ambulance', style: `transform: translate(${A.x - 32}px, ${A.y + 60}px)` }, parent);
     el('rect', { width: 64, height: 118, rx: 10, fill: '#ffffff', stroke: '#c62828', 'stroke-width': 3 }, a);
     el('rect', { x: 6, y: 6, width: 52, height: 26, rx: 5, fill: '#9fd3ff' }, a);
     el('rect', { x: 27, y: 56, width: 10, height: 30, fill: '#c62828' }, a);
@@ -128,10 +235,10 @@ export class HospitalMap {
     const out = {};
     for (const [type, roomKey] of Object.entries(BED_ROOM)) {
       const list = beds.filter(b => b.type === type);
-      const r = ROOMS[roomKey];
-      const cols = roomKey === 'exam' ? 1 : Math.min(Math.max(list.length, 1), 3);
+      const r = this.L.rooms[roomKey];
+      const cols = Math.min(Math.max(list.length, 1), this.L.cols[roomKey]);
       const rows = Math.max(1, Math.ceil(list.length / cols));
-      const cw = (r.w - 40) / cols, ch = Math.min(170, (r.h - 70) / rows);
+      const cw = (r.w - 40) / cols, ch = Math.min(this.size === 'small' ? 170 : 190, (r.h - 70) / rows);
       list.forEach((b, i) => {
         const c = i % cols, row = Math.floor(i / cols);
         out[b.id] = { x: r.x + 20 + cw * (c + .5), y: r.y + 70 + ch * row + ch / 2, room: roomKey, type };
@@ -142,7 +249,7 @@ export class HospitalMap {
 
   // Chairs fill the waiting room: 4 per row up to 12 patients, then 5 per row with tighter rows.
   chairSpot(i, n) {
-    const w = ROOMS.waiting, cols = n > 12 ? 5 : 4, rows = Math.max(1, Math.ceil(n / cols));
+    const w = this.L.rooms.waiting, cols = n > 12 ? 5 : 4, rows = Math.max(1, Math.ceil(n / cols));
     const dx = (w.w - 100) / (cols - 1) * (cols === 4 ? 0.85 : 1);
     const dy = rows > 1 ? Math.min(84, (w.h - 190) / (rows - 1)) : 84;
     return { x: w.x + 50 + (i % cols) * dx, y: w.y + 150 + Math.floor(i / cols) * dy, room: 'waiting' };
@@ -170,8 +277,12 @@ export class HospitalMap {
       }
     }
     // staff and equipment: next to their patient, or in their room
-    let staffI = 0, storeI = 0;
+    let staffI = 0, storeI = 0, imagingI = 0;
     const equipAround = {};
+    const R = this.L.rooms;
+    const nStaff = state.resources.filter(r => (r.kind === 'doctor' || r.kind === 'nurse') && !(r.held_by && pos[`P:${r.held_by}`])).length;
+    const staffPer = Math.max(5, Math.floor((R.staff.w - 60) / 58));
+    const staffRowH = Math.min(70, (R.staff.h - 90) / Math.max(1, Math.ceil(nStaff / staffPer) - 1 || 1));
     for (const r of state.resources) {
       if (r.kind === 'bed') continue;
       const holder = r.held_by && pos[`P:${r.held_by}`];
@@ -182,8 +293,8 @@ export class HospitalMap {
             ? { x: holder.x + side * 62, y: holder.y + 52, room: holder.room }
             : { x: holder.x + side * 26, y: holder.y + 34, room: holder.room };
         } else {
-          const s = ROOMS.staff;
-          pos[`R:${r.id}`] = { x: s.x + 60 + (staffI % 5) * 58, y: s.y + 72 + Math.floor(staffI / 5) * 70 + (staffI % 2) * 10, room: 'staff' };
+          const s = R.staff;
+          pos[`R:${r.id}`] = { x: s.x + 60 + (staffI % staffPer) * 58, y: s.y + 72 + Math.floor(staffI / staffPer) * staffRowH + (staffI % 2) * 10, room: 'staff' };
           staffI++;
         }
       } else {
@@ -196,8 +307,12 @@ export class HospitalMap {
         } else if (holder) {
           const k = (equipAround[r.held_by] = (equipAround[r.held_by] || 0) + 1) - 1;
           pos[`R:${r.id}`] = { x: holder.x - 26 + k * 18, y: holder.y - 34, room: holder.room };
+        } else if (R.imaging && IMAGING_TYPES.has(r.type)) {   // scanners wait in imaging, below the CT
+          const im = R.imaging, per = Math.floor((im.w - 40) / 40);
+          pos[`R:${r.id}`] = { x: im.x + 40 + (imagingI % per) * 40, y: im.y + 250 + Math.floor(imagingI / per) * 48, room: 'imaging' };
+          imagingI++;
         } else {
-          const st = ROOMS.storage, per = 9;
+          const st = R.storage, per = Math.floor((st.w - 40) / 34);
           pos[`R:${r.id}`] = { x: st.x + 32 + (storeI % per) * 34, y: st.y + 64 + Math.floor(storeI / per) * 40, room: 'storage' };
           storeI++;
         }
@@ -208,6 +323,7 @@ export class HospitalMap {
 
   // ------------------------------------------------------------------ render
   render(state, { arrivals = [], highlight = [], showLines = true } = {}) {
+    this.setLayout(state.scenario?.hospital || 'small');
     this.state = state;
     const { pos, beds } = this.computePositions(state);
     this.layout = { pos, beds };
@@ -236,7 +352,7 @@ export class HospitalMap {
       t = make();
       t.dataset.id = id;
       this.gTokens.appendChild(t);
-      const start = arriving ? { x: AMBULANCE.x, y: AMBULANCE.y + 40, room: 'bay' } : target;
+      const start = arriving ? { x: this.L.ambulance.x, y: this.L.ambulance.y + 40, room: 'bay' } : target;
       setXY(t, start);
       this.pos.set(id, start);
       if (arriving) { this.driveAmbulance(); setTimeout(() => this.walk(t, start, target), this.reduced ? 0 : 900); this.pos.set(id, target); }
@@ -252,10 +368,10 @@ export class HospitalMap {
     if (this.reduced) { setXY(t, to); return; }
     const pts = [from];
     if (from.room !== to.room) {
-      const corridor = from.room === 'bay' ? from.y : CORRIDOR_Y;
-      pts.push({ x: from.x, y: from.room === 'bay' ? from.y : corridor });
-      if (from.room === 'bay') pts.push({ x: 160, y: from.y }, { x: 160, y: CORRIDOR_Y });
-      pts.push({ x: to.x, y: CORRIDOR_Y });
+      const C = this.L.corridorY;
+      pts.push({ x: from.x, y: from.room === 'bay' ? from.y : C });
+      if (from.room === 'bay') pts.push({ x: 160, y: from.y }, { x: 160, y: C });
+      pts.push({ x: to.x, y: C });
     }
     pts.push(to);
     let dist = 0;
@@ -271,15 +387,16 @@ export class HospitalMap {
     const from = this.pos.get(t.dataset.id);
     this.pos.delete(t.dataset.id);
     if (this.reduced || !from) { t.remove(); return; }
-    this.walk(t, from, { x: AMBULANCE.x, y: AMBULANCE.y, room: 'bay' });
+    this.walk(t, from, { x: this.L.ambulance.x, y: this.L.ambulance.y, room: 'bay' });
     setTimeout(() => t.remove(), 2600);
   }
 
   driveAmbulance() {
     if (this.reduced) return;
+    const A = this.L.ambulance;
     this.ambulance.animate([
-      { transform: `translate(${AMBULANCE.x - 32}px, ${H + 40}px)` },
-      { transform: `translate(${AMBULANCE.x - 32}px, ${AMBULANCE.y + 60}px)` },
+      { transform: `translate(${A.x - 32}px, ${this.L.H + 40}px)` },
+      { transform: `translate(${A.x - 32}px, ${A.y + 60}px)` },
     ], { duration: 800, easing: 'cubic-bezier(.2,.8,.3,1)' });
     this.ambulance.classList.add('siren-on');
     setTimeout(() => this.ambulance.classList.remove('siren-on'), 2600);
@@ -334,7 +451,9 @@ export class HospitalMap {
     const g = el('g', { class: 'token equipment', tabindex: 0, role: 'button', 'aria-label': `${r.type_label} ${r.id}` });
     el('rect', { x: -13, y: -13, width: 26, height: 26, rx: 6, fill: '#ffffff', stroke: '#2e4a62', 'stroke-width': 1.8 }, g);
     const icon = { patient_monitor: 'M-8 2 L-4 2 L-2 -5 L2 7 L4 0 L8 0', infusion_pump: 'M-5 -8 H5 V2 Q0 9 -5 2 Z M0 6 V10',
-      defibrillator: 'M1 -9 L-5 1 H0 L-2 9 L5 -2 H0 Z', ventilator: 'M0 -8 A8 8 0 1 1 -0.1 -8 M0 -8 V8 M-8 0 H8' }[r.type];
+      defibrillator: 'M1 -9 L-5 1 H0 L-2 9 L5 -2 H0 Z', ventilator: 'M0 -8 A8 8 0 1 1 -0.1 -8 M0 -8 V8 M-8 0 H8',
+      ct_scanner: 'M0 -8 A8 8 0 1 1 -0.1 -8 M0 -3 A3 3 0 1 1 -0.1 -3', portable_xray: 'M-8 -8 H8 V8 H-8 Z M-5 -5 L5 5 M5 -5 L-5 5',
+      ultrasound: 'M-2 -9 H2 V-2 L8 7 Q0 11 -8 7 L-2 -2 Z' }[r.type];
     if (icon) el('path', { d: icon, fill: r.type === 'infusion_pump' || r.type === 'defibrillator' ? '#3d9be9' : 'none', stroke: '#c62828', 'stroke-width': 1.8, 'stroke-linejoin': 'round' }, g);
     else text(g, 0, 4, (r.type_label || '?')[0], { 'text-anchor': 'middle', class: 'tag-text', fill: '#2e4a62' });
     el('circle', { cx: 0, cy: 0, r: 20, class: 'next-ring' }, g);
@@ -385,13 +504,15 @@ export class HospitalMap {
       const p = byPid[pid];
       if (!p || p.status !== 'waiting' || !a.bed || !beds[a.bed] || !pos[`P:${pid}`]) continue;
       const from = pos[`P:${pid}`], to = beds[a.bed];
-      const d = `M${from.x} ${from.y} L${from.x} ${CORRIDOR_Y} L${to.x} ${CORRIDOR_Y} L${to.x} ${to.y + 50}`;
+      const C = this.L.corridorY;
+      const d = `M${from.x} ${from.y} L${from.x} ${C} L${to.x} ${C} L${to.x} ${to.y + 50}`;
       el('path', { d, class: 'plan-line', stroke: RISK[p.risk] || NO_RISK }, this.gLines);
       el('circle', { cx: to.x, cy: to.y + 50, r: 6, fill: RISK[p.risk] || NO_RISK }, this.gLines);
     }
     for (const m of state.allocation.relocations || []) {
       const from = beds[m.from], to = beds[m.to];
-      if (from && to) el('path', { d: `M${from.x} ${from.y} L${from.x} ${CORRIDOR_Y} L${to.x} ${CORRIDOR_Y} L${to.x} ${to.y}`, class: 'plan-line relocate' }, this.gLines);
+      const C = this.L.corridorY;
+      if (from && to) el('path', { d: `M${from.x} ${from.y} L${from.x} ${C} L${to.x} ${C} L${to.x} ${to.y}`, class: 'plan-line relocate' }, this.gLines);
     }
   }
 
@@ -417,7 +538,7 @@ export class HospitalMap {
     const lines = info.slice(0, 6);
     const w = Math.max(...lines.map(l => l.text.length)) * 7.2 + 26, h = lines.length * 19 + 14;
     let x = p.x + 30, y = p.y - h - 30;
-    if (x + w > W - 8) x = p.x - w - 30;
+    if (x + w > this.L.W - 8) x = p.x - w - 30;
     if (y < 8) y = p.y + 40;
     const g = el('g', { class: 'bubble' }, this.gFx);
     el('rect', { x, y, width: w, height: h, rx: 10, fill: '#ffffff', stroke: '#2e4a62', 'stroke-width': 2, filter: 'url(#soft)' }, g);
