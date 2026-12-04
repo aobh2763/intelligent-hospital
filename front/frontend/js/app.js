@@ -1,4 +1,7 @@
 import { HospitalMap, RISK } from './map.js';
+import { Sound } from './sound.js';
+
+const sfx = new Sound();
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -60,6 +63,7 @@ function render(opts = {}) {
   const s = app.state;
   if (!s) return;
   const next = s.plan[0];
+  if (opts.arrivals?.length) sfx.play('siren');
   map.render(s, { arrivals: opts.arrivals || [], highlight: next ? next.args : [], showLines: $('#lines-toggle').checked });
   $('#scenario-name').textContent = s.use_models ? s.scenario.name : `${s.scenario.name}, with the scenario's written predictions`;
   $('#stat-step').textContent = s.step;
@@ -214,14 +218,14 @@ async function showPipeline(c, title) {
   for (const li of box.querySelectorAll('li')) { li.classList.remove('on'); li.querySelector('span').textContent = text[li.dataset.stage]; }
   box.hidden = false;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  for (const li of box.querySelectorAll('li')) { li.classList.add('on'); await sleep(reduced ? 0 : 420); }
+  for (const [i, li] of [...box.querySelectorAll('li')].entries()) { li.classList.add('on'); sfx.play('think', { rate: 1 + i * 0.12 }); await sleep(reduced ? 0 : 420); }
   await sleep(reduced ? 2500 : 1700);
   box.hidden = true;
 }
 
 function announce(cycle) {
   const notes = cycle.search?.astar?.announcements || [];
-  for (const n of notes) if (!app.lastNotes.includes(n)) toast(n, noteKind(n) || 'plain');
+  for (const n of notes) if (!app.lastNotes.includes(n)) { const kind = noteKind(n); toast(n, kind || 'plain'); if (kind === 'alarm') sfx.play('warning'); }
   app.lastNotes = notes;
 }
 
@@ -242,6 +246,10 @@ async function afterDecision(cycle, title) {
 }
 
 // ====================================================================== actions on the map (Block 5 executed)
+const ACTION_SOUND = {
+  AssignDoctor: 'assign', AssignNurse: 'assign', ReserveICUBed: 'reserve', ReserveBed: 'reserve', AllocateEquipment: 'equipment',
+  PerformUrgentEvaluation: 'evaluate', Reevaluate: 'evaluate', TransferPatient: 'transfer', Relocate: 'transfer', StartMonitoring: 'monitor',
+};
 const EFFECT = {
   AssignDoctor: a => map.pop(`R:${a.args[1]}`, `with ${a.args[0]}`, '#1f8a7a'),
   AssignNurse: a => map.pop(`R:${a.args[1]}`, `with ${a.args[0]}`, '#2f6fc0'),
@@ -263,7 +271,7 @@ async function stepOnce() {
     await afterDecision(r.cycle);
   } else if (r.kind === 'executed') {
     render();
-    setTimeout(() => EFFECT[r.action.name]?.(r.action), 250);
+    setTimeout(() => { EFFECT[r.action.name]?.(r.action); sfx.play(ACTION_SOUND[r.action.name]); }, 250);
   }
   return r.kind;
 }
@@ -275,7 +283,7 @@ async function play() {
   $('#play-btn').setAttribute('aria-pressed', 'true');
   try {
     while (app.playing) {
-      if (!app.state.plan.length && !app.state.pending_changes.length) { toast('The plan is complete.'); break; }
+      if (!app.state.plan.length && !app.state.pending_changes.length) { toast('The plan is complete.'); sfx.play('complete'); break; }
       const kind = await stepOnce();
       if (kind === 'done') break;
       await sleep(+$('#speed-select').value);
@@ -295,7 +303,7 @@ async function runToTransfer() {
       n++;
       await sleep(+$('#speed-select').value / 2);
     }
-    if (!app.state.plan.length) toast('The plan is complete.');
+    if (!app.state.plan.length) { toast('The plan is complete.'); sfx.play('complete'); }
     else toast(`Stopped before ${app.state.plan[0].label}.`);
   });
 }
@@ -307,17 +315,25 @@ async function nextEvent() {
     const before = new Set(app.state.patients.map(p => p.pid));
     const r = await api('POST', '/api/demo/next');
     toast(`Event: ${r.event.description}`, 'event');
+    sfx.play('event');
     app.state = r.state;
     const arrivals = r.state.patients.map(p => p.pid).filter(p => !before.has(p));
     render({ arrivals });
     if (ev?.type === 'resource_unavailable') {
       const rid = (r.event.description.match(/\b[A-Z]+\d+\b/) || [])[0];
-      if (rid) { map.pulse(`B:${rid}`, '#c62828'); map.pulse(`R:${rid}`, '#c62828'); map.pop(`B:${rid}`, 'out of service', '#c62828'); }
+      if (rid) { sfx.play('powerDown', { delay: 500 }); map.pulse(`B:${rid}`, '#c62828'); map.pulse(`R:${rid}`, '#c62828'); map.pop(`B:${rid}`, 'out of service', '#c62828'); }
     }
     if (ev?.type === 'new_measurement') {
-      const pid = Object.keys(r.changes)[0];
-      if (pid) { map.shake(`P:${pid}`); map.pop(`P:${pid}`, 'vitals worsening', '#c62828'); }
+      const pid = ev.pid || Object.keys(r.changes)[0];
+      const [before, after] = r.changes[pid]?.risk || [];
+      const rank = l => ['Low', 'Medium', 'High', 'Critical'].indexOf(l);
+      if (pid && before && after && rank(after) < rank(before)) {   // better: no alarm
+        sfx.play('powerUp', { delay: 500 }); map.pulse(`P:${pid}`, '#3ba56a'); map.pop(`P:${pid}`, `better: ${after}`, '#3ba56a');
+      } else if (pid) {
+        sfx.play('alarm', { delay: 500 }); map.shake(`P:${pid}`); map.pop(`P:${pid}`, 'vitals worsening', '#c62828');
+      }
     }
+    if (ev?.type === 'discharge') sfx.play('discharge', { delay: 300 });
     app.demo = await api('GET', '/api/demo');
     renderEvents();
     await sleep(arrivals.length ? 1400 : 300);
@@ -354,6 +370,7 @@ function openResourceMenu(rid, e) {
   $('#toggle-res').onclick = () => {
     menu.hidden = true;
     applyChange(`/api/resources/${rid}/${out ? 'out' : 'in'}`, {}, `${rid} is ${out ? 'out of service' : 'back in service'}`, () => {
+      sfx.play(out ? 'powerDown' : 'powerUp');
       map.pulse(`B:${rid}`, out ? '#c62828' : '#3ba56a');
       map.pulse(`R:${rid}`, out ? '#c62828' : '#3ba56a');
     });
@@ -410,11 +427,11 @@ async function refreshChart() {
     e.preventDefault();
     const body = Object.fromEntries([...new FormData(e.target)].filter(([, v]) => v !== '').map(([k, v]) => [k, +v]));
     if (!Object.keys(body).length) { $('#vitals-error').textContent = 'Enter at least one value.'; return; }
-    applyChange(`/api/patients/${pid}/vitals`, body, `New vital signs for ${pid}`, () => { map.shake(`P:${pid}`); map.pulse(`P:${pid}`, '#c62828'); });
+    applyChange(`/api/patients/${pid}/vitals`, body, `New vital signs for ${pid}`, () => { sfx.play('alarm'); map.shake(`P:${pid}`); map.pulse(`P:${pid}`, '#c62828'); });
   };
   $('#discharge-btn').onclick = () => {
     if (!confirm(`Discharge ${pid}? Their bed, staff and equipment become free.`)) return;
-    applyChange(`/api/patients/${pid}/discharge`, {}, `${pid} is discharged`);
+    applyChange(`/api/patients/${pid}/discharge`, {}, `${pid} is discharged`, () => sfx.play('discharge'));
   };
 }
 
@@ -511,6 +528,7 @@ $('#admit-form').addEventListener('submit', async e => {
     const r = await api('POST', '/api/patients', body);
     app.state = r.state;
     showAdmitResult(r);
+    sfx.play('admit');
     render({ arrivals: [r.pid] });
     await sleep(1500);
     await afterDecision(r.cycle, `${r.pid} arrives`);
@@ -632,5 +650,22 @@ $('#key-btn').onclick = () => setKey($('#map-legend').hidden);
 document.addEventListener('click', e => { if (!$('#map-legend').hidden && !e.target.closest('#map-legend, #key-btn')) setKey(false); });
 applyLayout();
 document.addEventListener('click', e => { const m = $('#resource-menu'); if (!m.hidden && !m.contains(e.target) && !e.target.closest('.token, .bed')) m.hidden = true; });
+
+// ====================================================================== sound
+['pointerdown', 'keydown'].forEach(t => document.addEventListener(t, () => sfx.unlock(), { capture: true }));
+document.addEventListener('click', e => { if (e.target.closest('.btn, .map-tool, .tab, .collapse-btn, .rail, .chips button')) sfx.play('click'); });
+function renderSound() {
+  const b = $('#sound-btn');
+  b.textContent = sfx.settings.on ? 'Sound on' : 'Sound off';
+  b.setAttribute('aria-pressed', String(sfx.settings.on));
+  $('#volume-input').value = Math.round(sfx.settings.volume * 100);
+  $('#ambience-toggle').checked = !!sfx.settings.ambience;
+  $('#ambience-toggle').closest('label').hidden = !sfx.has('ambience');
+}
+$('#sound-btn').onclick = () => { sfx.unlock(); sfx.set({ on: !sfx.settings.on }); renderSound(); };
+$('#volume-input').oninput = e => sfx.set({ volume: +e.target.value / 100 });
+$('#volume-input').onchange = () => sfx.play('click', { volume: 3 });
+$('#ambience-toggle').onchange = e => { sfx.unlock(); sfx.set({ ambience: e.target.checked }); };
+renderSound();
 
 start();

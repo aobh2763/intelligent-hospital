@@ -31,6 +31,10 @@ bed, and ambulances bring new arrivals.
   "Play next event" three times (ICU1 lost, a second Critical patient, P2
   deteriorating). Each time, the four blocks light up in turn and the
   "Decision" panel shows the predictions, the rules, A* vs UCS and the plan.
+- **Ambulance arrivals** (Simulation menu, Scenario): a quiet night, then
+  three ambulances. Two critical patients fill both ICU beds, one patient
+  goes home, the cardiac patient stabilises, and the third ambulance (a road
+  accident) makes the agent move that patient out of the ICU to free a bed.
 - **Option 2, your own patient:** "Admit a patient" opens the triage desk
   (or "Load an example patient"). The ML/DL estimates and what the agent
   changed are shown at once, then the patient arrives by ambulance.
