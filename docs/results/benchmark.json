@@ -1,0 +1,595 @@
+{
+  "machine": {
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "python": "3.14.10",
+    "os": "Linux"
+  },
+  "reps": 5,
+  "scenarios": {
+    "pdf_example": {
+      "patients_end": 4,
+      "resources": 15,
+      "events": 3,
+      "cycles": 4,
+      "actions_executed": 21,
+      "base_facts": 101,
+      "derived_facts": 97,
+      "init_ms": 125.326,
+      "observe_ms": [
+        2.528,
+        12.105,
+        12.495
+      ],
+      "per_cycle": [
+        {
+          "patients": 3,
+          "reasoning_ms": 10.658,
+          "search_ms": 0.645,
+          "planning_ms": 1.153,
+          "astar_expanded": 9,
+          "ucs_expanded": 18,
+          "astar_cost": 13,
+          "ucs_cost": 13,
+          "allocation_valid": true,
+          "plan_valid": true,
+          "plan_length": 13,
+          "plan_expanded": 13,
+          "deliberation_ms": 12.456
+        },
+        {
+          "patients": 3,
+          "reasoning_ms": 4.264,
+          "search_ms": 0.291,
+          "planning_ms": 0.273,
+          "astar_expanded": 9,
+          "ucs_expanded": 15,
+          "astar_cost": 23,
+          "ucs_cost": 23,
+          "allocation_valid": true,
+          "plan_valid": true,
+          "plan_length": 7,
+          "plan_expanded": 7,
+          "deliberation_ms": 4.828
+        },
+        {
+          "patients": 4,
+          "reasoning_ms": 4.631,
+          "search_ms": 0.273,
+          "planning_ms": 0.552,
+          "astar_expanded": 9,
+          "ucs_expanded": 10,
+          "astar_cost": 45,
+          "ucs_cost": 45,
+          "allocation_valid": true,
+          "plan_valid": true,
+          "plan_length": 11,
+          "plan_expanded": 11,
+          "deliberation_ms": 5.456
+        },
+        {
+          "patients": 4,
+          "reasoning_ms": 4.97,
+          "search_ms": 0.343,
+          "planning_ms": 0.333,
+          "astar_expanded": 10,
+          "ucs_expanded": 10,
+          "astar_cost": 77,
+          "ucs_cost": 77,
+          "allocation_valid": false,
+          "plan_valid": true,
+          "plan_length": 8,
+          "plan_expanded": 8,
+          "deliberation_ms": 5.646
+        }
+      ],
+      "totals": {
+        "all_plans_valid": true,
+        "all_allocations_valid": false,
+        "astar_equals_ucs": true,
+        "astar_expanded": 37,
+        "ucs_expanded": 53,
+        "deliberation_mean_ms": 7.1,
+        "deliberation_max_ms": 12.46,
+        "reasoning_mean_ms": 6.13,
+        "search_mean_ms": 0.39,
+        "planning_mean_ms": 0.58,
+        "observe_mean_ms": 9.04,
+        "max_plan_length": 13
+      }
+    },
+    "icu_reallocation": {
+      "patients_end": 3,
+      "resources": 13,
+      "events": 0,
+      "cycles": 1,
+      "actions_executed": 12,
+      "base_facts": 78,
+      "derived_facts": 50,
+      "init_ms": 96.281,
+      "observe_ms": [],
+      "per_cycle": [
+        {
+          "patients": 3,
+          "reasoning_ms": 3.546,
+          "search_ms": 0.239,
+          "planning_ms": 0.585,
+          "astar_expanded": 7,
+          "ucs_expanded": 7,
+          "astar_cost": 7,
+          "ucs_cost": 7,
+          "allocation_valid": true,
+          "plan_valid": true,
+          "plan_length": 12,
+          "plan_expanded": 12,
+          "deliberation_ms": 4.37
+        }
+      ],
+      "totals": {
+        "all_plans_valid": true,
+        "all_allocations_valid": true,
+        "astar_equals_ucs": true,
+        "astar_expanded": 7,
+        "ucs_expanded": 7,
+        "deliberation_mean_ms": 4.37,
+        "deliberation_max_ms": 4.37,
+        "reasoning_mean_ms": 3.55,
+        "search_mean_ms": 0.24,
+        "planning_mean_ms": 0.58,
+        "observe_mean_ms": null,
+        "max_plan_length": 12
+      }
+    },
+    "ambulance_arrivals": {
+      "patients_end": 4,
+      "resources": 22,
+      "events": 5,
+      "cycles": 6,
+      "actions_executed": 36,
+      "base_facts": 132,
+      "derived_facts": 96,
+      "init_ms": 97.189,
+      "observe_ms": [
+        43.748,
+        13.108,
+        3.319,
+        15.819,
+        19.301
+      ],
+      "per_cycle": [
+        {
+          "patients": 2,
+          "reasoning_ms": 9.221,
+          "search_ms": 0.472,
+          "planning_ms": 0.319,
+          "astar_expanded": 4,
+          "ucs_expanded": 7,
+          "astar_cost": 4,
+          "ucs_cost": 4,
+          "allocation_valid": true,
+          "plan_valid": true,
+          "plan_length": 6,
+          "plan_expanded": 6,
+          "deliberation_ms": 10.012
+        },
+        {
+          "patients": 3,
+          "reasoning_ms": 12.412,
+          "search_ms": 0.684,
+          "planning_ms": 1.498,
+          "astar_expanded": 10,
+          "ucs_expanded": 21,
+          "astar_cost": 10,
+          "ucs_cost": 10,
+          "allocation_valid": true,
+          "plan_valid": true,
+          "plan_length": 14,
+          "plan_expanded": 14,
+          "deliberation_ms": 14.594
+        },
+        {
+          "patients": 4,
+          "reasoning_ms": 5.958,
+          "search_ms": 0.515,
+          "planning_ms": 2.47,
+          "astar_expanded": 15,
+          "ucs_expanded": 47,
+          "astar_cost": 15,
+          "ucs_cost": 15,
+          "allocation_valid": true,
+          "plan_valid": true,
+          "plan_length": 20,
+          "plan_expanded": 20,
+          "deliberation_ms": 8.943
+        },
+        {
+          "patients": 3,
+          "reasoning_ms": 5.466,
+          "search_ms": 0.451,
+          "planning_ms": 1.091,
+          "astar_expanded": 13,
+          "ucs_expanded": 34,
+          "astar_cost": 13,
+          "ucs_cost": 13,
+          "allocation_valid": true,
+          "plan_valid": true,
+          "plan_length": 14,
+          "plan_expanded": 14,
+          "deliberation_ms": 7.008
+        },
+        {
+          "patients": 3,
+          "reasoning_ms": 9.503,
+          "search_ms": 0.432,
+          "planning_ms": 1.231,
+          "astar_expanded": 12,
+          "ucs_expanded": 29,
+          "astar_cost": 12,
+          "ucs_cost": 12,
+          "allocation_valid": true,
+          "plan_valid": true,
+          "plan_length": 16,
+          "plan_expanded": 16,
+          "deliberation_ms": 11.166
+        },
+        {
+          "patients": 4,
+          "reasoning_ms": 15.358,
+          "search_ms": 1.353,
+          "planning_ms": 3.029,
+          "astar_expanded": 17,
+          "ucs_expanded": 59,
+          "astar_cost": 17,
+          "ucs_cost": 17,
+          "allocation_valid": true,
+          "plan_valid": true,
+          "plan_length": 22,
+          "plan_expanded": 22,
+          "deliberation_ms": 19.74
+        }
+      ],
+      "totals": {
+        "all_plans_valid": true,
+        "all_allocations_valid": true,
+        "astar_equals_ucs": true,
+        "astar_expanded": 71,
+        "ucs_expanded": 197,
+        "deliberation_mean_ms": 11.91,
+        "deliberation_max_ms": 19.74,
+        "reasoning_mean_ms": 9.65,
+        "search_mean_ms": 0.65,
+        "planning_mean_ms": 1.61,
+        "observe_mean_ms": 19.06,
+        "max_plan_length": 22
+      }
+    },
+    "medium_regional_hospital": {
+      "patients_end": 10,
+      "resources": 56,
+      "events": 5,
+      "cycles": 6,
+      "actions_executed": 68,
+      "base_facts": 307,
+      "derived_facts": 220,
+      "init_ms": 149.883,
+      "observe_ms": [
+        20.522,
+        9.006,
+        19.242,
+        8.961,
+        18.954
+      ],
+      "per_cycle": [
+        {
+          "patients": 8,
+          "reasoning_ms": 14.217,
+          "search_ms": 18.462,
+          "planning_ms": 15.721,
+          "astar_expanded": 883,
+          "ucs_expanded": 1429,
+          "astar_cost": 36,
+          "ucs_cost": 36,
+          "allocation_valid": true,
+          "plan_valid": true,
+          "plan_length": 41,
+          "plan_expanded": 41,
+          "deliberation_ms": 48.4
+        },
+        {
+          "patients": 9,
+          "reasoning_ms": 16.035,
+          "search_ms": 24.195,
+          "planning_ms": 19.114,
+          "astar_expanded": 1172,
+          "ucs_expanded": 2020,
+          "astar_cost": 43,
+          "ucs_cost": 43,
+          "allocation_valid": true,
+          "plan_valid": true,
+          "plan_length": 43,
+          "plan_expanded": 43,
+          "deliberation_ms": 59.344
+        },
+        {
+          "patients": 9,
+          "reasoning_ms": 15.957,
+          "search_ms": 24.195,
+          "planning_ms": 17.16,
+          "astar_expanded": 1172,
+          "ucs_expanded": 2020,
+          "astar_cost": 43,
+          "ucs_cost": 43,
+          "allocation_valid": true,
+          "plan_valid": true,
+          "plan_length": 41,
+          "plan_expanded": 41,
+          "deliberation_ms": 57.312
+        },
+        {
+          "patients": 10,
+          "reasoning_ms": 17.951,
+          "search_ms": 19.472,
+          "planning_ms": 19.885,
+          "astar_expanded": 975,
+          "ucs_expanded": 2408,
+          "astar_cost": 50,
+          "ucs_cost": 50,
+          "allocation_valid": true,
+          "plan_valid": true,
+          "plan_length": 43,
+          "plan_expanded": 43,
+          "deliberation_ms": 57.308
+        },
+        {
+          "patients": 9,
+          "reasoning_ms": 17.169,
+          "search_ms": 17.182,
+          "planning_ms": 16.917,
+          "astar_expanded": 878,
+          "ucs_expanded": 1968,
+          "astar_cost": 45,
+          "ucs_cost": 45,
+          "allocation_valid": true,
+          "plan_valid": true,
+          "plan_length": 40,
+          "plan_expanded": 40,
+          "deliberation_ms": 51.268
+        },
+        {
+          "patients": 10,
+          "reasoning_ms": 17.103,
+          "search_ms": 12.431,
+          "planning_ms": 24.108,
+          "astar_expanded": 655,
+          "ucs_expanded": 1583,
+          "astar_cost": 48,
+          "ucs_cost": 48,
+          "allocation_valid": true,
+          "plan_valid": true,
+          "plan_length": 47,
+          "plan_expanded": 47,
+          "deliberation_ms": 53.642
+        }
+      ],
+      "totals": {
+        "all_plans_valid": true,
+        "all_allocations_valid": true,
+        "astar_equals_ucs": true,
+        "astar_expanded": 5735,
+        "ucs_expanded": 11428,
+        "deliberation_mean_ms": 54.55,
+        "deliberation_max_ms": 59.34,
+        "reasoning_mean_ms": 16.41,
+        "search_mean_ms": 19.32,
+        "planning_mean_ms": 18.82,
+        "observe_mean_ms": 15.34,
+        "max_plan_length": 47
+      }
+    },
+    "big_university_hospital": {
+      "patients_end": 17,
+      "resources": 87,
+      "events": 6,
+      "cycles": 7,
+      "actions_executed": 100,
+      "base_facts": 500,
+      "derived_facts": 391,
+      "init_ms": 211.479,
+      "observe_ms": [
+        28.602,
+        19.192,
+        30.298,
+        19.985,
+        29.76,
+        31.116
+      ],
+      "per_cycle": [
+        {
+          "patients": 14,
+          "reasoning_ms": 31.31,
+          "search_ms": 338.844,
+          "planning_ms": 78.327,
+          "astar_expanded": 10446,
+          "ucs_expanded": 23919,
+          "astar_cost": 60,
+          "ucs_cost": 60,
+          "allocation_valid": true,
+          "plan_valid": true,
+          "plan_length": 71,
+          "plan_expanded": 71,
+          "deliberation_ms": 448.481
+        },
+        {
+          "patients": 15,
+          "reasoning_ms": 34.85,
+          "search_ms": 399.388,
+          "planning_ms": 76.945,
+          "astar_expanded": 12736,
+          "ucs_expanded": 29231,
+          "astar_cost": 67,
+          "ucs_cost": 67,
+          "allocation_valid": true,
+          "plan_valid": true,
+          "plan_length": 68,
+          "plan_expanded": 68,
+          "deliberation_ms": 511.183
+        },
+        {
+          "patients": 15,
+          "reasoning_ms": 34.219,
+          "search_ms": 399.344,
+          "planning_ms": 73.921,
+          "astar_expanded": 12736,
+          "ucs_expanded": 29231,
+          "astar_cost": 67,
+          "ucs_cost": 67,
+          "allocation_valid": true,
+          "plan_valid": true,
+          "plan_length": 67,
+          "plan_expanded": 67,
+          "deliberation_ms": 507.484
+        },
+        {
+          "patients": 16,
+          "reasoning_ms": 37.09,
+          "search_ms": 335.046,
+          "planning_ms": 101.531,
+          "astar_expanded": 10469,
+          "ucs_expanded": 28041,
+          "astar_cost": 73,
+          "ucs_cost": 73,
+          "allocation_valid": true,
+          "plan_valid": true,
+          "plan_length": 74,
+          "plan_expanded": 74,
+          "deliberation_ms": 473.667
+        },
+        {
+          "patients": 15,
+          "reasoning_ms": 35.619,
+          "search_ms": 253.752,
+          "planning_ms": 81.019,
+          "astar_expanded": 8062,
+          "ucs_expanded": 21616,
+          "astar_cost": 69,
+          "ucs_cost": 69,
+          "allocation_valid": true,
+          "plan_valid": true,
+          "plan_length": 68,
+          "plan_expanded": 68,
+          "deliberation_ms": 370.39
+        },
+        {
+          "patients": 16,
+          "reasoning_ms": 34.864,
+          "search_ms": 229.726,
+          "planning_ms": 97.394,
+          "astar_expanded": 7833,
+          "ucs_expanded": 19599,
+          "astar_cost": 69,
+          "ucs_cost": 69,
+          "allocation_valid": true,
+          "plan_valid": true,
+          "plan_length": 73,
+          "plan_expanded": 73,
+          "deliberation_ms": 361.984
+        },
+        {
+          "patients": 17,
+          "reasoning_ms": 37.452,
+          "search_ms": 223.57,
+          "planning_ms": 89.531,
+          "astar_expanded": 11695,
+          "ucs_expanded": 24508,
+          "astar_cost": 169,
+          "ucs_cost": 169,
+          "allocation_valid": false,
+          "plan_valid": true,
+          "plan_length": 70,
+          "plan_expanded": 70,
+          "deliberation_ms": 350.553
+        }
+      ],
+      "totals": {
+        "all_plans_valid": true,
+        "all_allocations_valid": false,
+        "astar_equals_ucs": true,
+        "astar_expanded": 73977,
+        "ucs_expanded": 176145,
+        "deliberation_mean_ms": 431.96,
+        "deliberation_max_ms": 511.18,
+        "reasoning_mean_ms": 35.06,
+        "search_mean_ms": 311.38,
+        "planning_mean_ms": 85.52,
+        "observe_mean_ms": 26.49,
+        "max_plan_length": 74
+      }
+    }
+  },
+  "units": {
+    "load_ml_ms": 65.653,
+    "load_dl_ms": 0.444,
+    "ml_predict": {
+      "median_ms": 115.709,
+      "max_ms": 124.013,
+      "n": 100,
+      "per_patient_ms": 8.265
+    },
+    "dl_predict": {
+      "median_ms": 2.733,
+      "max_ms": 3.522,
+      "n": 100,
+      "per_patient_ms": 0.195
+    },
+    "patients_predicted": {
+      "ml": 14,
+      "dl": 14
+    },
+    "saturate_pdf_example": {
+      "median_ms": 2.447,
+      "max_ms": 2.955,
+      "n": 100,
+      "base_facts": 86,
+      "derived_facts": 70
+    },
+    "prove_requires_icu": {
+      "median_ms": 5.291,
+      "max_ms": 5.429,
+      "n": 100
+    },
+    "prove_failure_tree": {
+      "median_ms": 7.931,
+      "max_ms": 8.03,
+      "n": 100
+    },
+    "unify": {
+      "median_ms": 0.059,
+      "max_ms": 0.191,
+      "n": 100
+    },
+    "saturate_big_university_hospital": {
+      "median_ms": 15.803,
+      "max_ms": 16.038,
+      "n": 100,
+      "base_facts": 429,
+      "derived_facts": 605
+    }
+  },
+  "api": {
+    "GET /api/state": {
+      "median_ms": 1.67,
+      "max_ms": 2.223,
+      "n": 100
+    },
+    "POST /api/patients (admit + deliberate)": {
+      "median_ms": 34.228,
+      "max_ms": 63.977,
+      "n": 20
+    },
+    "POST /api/reset (big hospital)": {
+      "median_ms": 1199.27,
+      "n": 1
+    }
+  },
+  "peak_memory_mb": 304.6,
+  "wall_seconds": 75.4
+}

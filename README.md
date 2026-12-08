@@ -5,6 +5,34 @@ emergency department, learns risk from patient data, reasons with logic rules,
 searches for a resource allocation, plans the actions, and adapts when the
 situation changes. A teaching simulation, not a medical device.
 
+## Run with Docker
+
+The image contains SWI-Prolog, the Python packages, the trained models and the
+data, so nothing else needs to be installed (the `data/` folder and
+`prediction/ml/models/hgb_model.joblib` must be present, they are not in git).
+From this folder:
+
+```bash
+docker compose up
+```
+
+The first run builds the image (about 15 minutes); then the web interface is
+on http://localhost:8000. Stop it with `docker compose down`, and use
+`docker compose up --build` after changing the code. Any other command runs in
+the same image, for example the tests, the terminal demo or the benchmark:
+
+```bash
+docker run --rm intelligent-hospital python -m unittest discover -s tests
+```
+
+```bash
+docker run --rm -it intelligent-hospital python src/agent_demo.py
+```
+
+```bash
+docker run --rm intelligent-hospital python src/benchmark.py --reps 1
+```
+
 ## Setup (once)
 
 1. SWI-Prolog: `sudo pacman -Syu swi-prolog` on Arch, or the installer from

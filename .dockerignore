@@ -1,0 +1,16 @@
+.git
+.venv
+.vscode
+.claude
+report
+**/__pycache__
+**/*.pyc
+# trained but unused by the agent (only hgb_model.joblib is loaded)
+prediction/ml/models/knn_model.joblib
+prediction/ml/models/svm_model.joblib
+prediction/ml/models/rf_model.joblib
+prediction/ml/models/lr_model.joblib
+prediction/ml/models/nb_model.joblib
+Dockerfile
+docker-compose.yml
+.dockerignore
